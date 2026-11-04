@@ -7,10 +7,10 @@
 <!-- 카카오톡 링크 미리보기 (GitHub Pages 주소) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="김현욱 ♥ 전은영 결혼합니다">
-<meta property="og:description" content="2027년 1월 16일 토요일 오전 11시 30분 · 메리스에이프럴">
+<meta property="og:description" content="결혼식 그리고 보담이의 첫 생일 · 2027년 1월 16일 토요일 오전 11시 30분 · 메리스에이프럴">
 <meta property="og:image" content="https://cottenbeck-wq.github.io/wedding/images/og.jpg">
 <meta property="og:url" content="https://cottenbeck-wq.github.io/wedding/">
-<meta name="description" content="2027년 1월 16일 토요일 오전 11시 30분 · 메리스에이프럴">
+<meta name="description" content="결혼식 그리고 보담이의 첫 생일 · 2027년 1월 16일 토요일 오전 11시 30분 · 메리스에이프럴">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -47,6 +47,8 @@
   .cover-img { display: block; width: 78%; margin: 28px auto 8px; }
   .cover-names { font-family: 'Gowun Batang', serif; font-size: 25px; margin: 18px 0 6px; letter-spacing: .1em; }
   .cover-names i { font-style: normal; font-size: 16px; margin: 0 12px; color: var(--sub); }
+  .cover-lead { font-family: 'Gowun Batang', serif; font-size: 15px; line-height: 1.9; margin: 14px 0 20px; }
+  .cover-lead b { font-weight: 700; color: var(--accent); }
   .cover-date { font-size: 14px; }
   .cover-place { font-size: 13px; color: var(--sub); }
 
@@ -132,9 +134,10 @@
 
   <!-- 표지 -->
   <section class="cover">
-    <p class="cover-top">Wedding Invitation</p>
+    <p class="cover-top">Wedding &amp; First Birthday</p>
     <img class="cover-img" src="images/cover.webp" alt="신랑 신부와 아기 그림">
     <p class="cover-names" id="coverNames"></p>
+    <p class="cover-lead" id="coverLead"></p>
     <p class="cover-date" id="coverDate"></p>
     <p class="cover-place" id="coverPlace"></p>
   </section>
@@ -204,6 +207,7 @@
 const INFO = {
   groom: { name: '김현욱', first: '현욱', father: '김경송', mother: '채광심', rel: '아들' },
   bride: { name: '전은영', first: '은영', father: '전기덕', mother: '허필연', rel: '딸' },
+  baby: { name: '김보담', first: '보담' },
 
   date: '2027-01-16T11:30:00+09:00',   // 예식 일시 (한국시간)
 
@@ -243,10 +247,11 @@ const Y = KST.getUTCFullYear(), M = KST.getUTCMonth(), Dd = KST.getUTCDate(), H 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const dow = DOW[KST.getUTCDay()];
 const timeKo = `${H < 12 ? '오전' : '오후'} ${H % 12 || 12}시${Mi ? ' ' + Mi + '분' : ''}`;
-const g = INFO.groom, b = INFO.bride;
+const g = INFO.groom, b = INFO.bride, k = INFO.baby;
 
 // 표지
-$('coverNames').innerHTML = `${g.name}<i>그리고</i>${b.name}`;
+$('coverNames').innerHTML = `${g.name}<i>♥</i>${b.name}`;
+$('coverLead').innerHTML = `저희 두 사람의 결혼식<br>그리고 사랑하는 딸 <b>${k.first}</b>의 첫 생일`;
 $('coverDate').textContent = `${Y}년 ${M + 1}월 ${Dd}일 ${dow}요일 ${timeKo}`;
 $('coverPlace').textContent = INFO.venue.name;
 
@@ -319,7 +324,7 @@ if (INFO.kakaoJsKey) {
   s.onload = () => Kakao.init(INFO.kakaoJsKey);
   document.head.appendChild(s);
 }
-$('thanks').textContent = `${g.first} · ${b.first} 드림`;
+$('thanks').textContent = `${g.first} · ${b.first} · ${k.first} 드림`;
 
 // 스크롤 등장 효과
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
