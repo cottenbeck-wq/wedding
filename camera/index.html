@@ -57,11 +57,11 @@ svg{flex:none}
 .hero p{color:var(--sub);margin-top:8px;max-width:720px;font-size:15px}
 
 /* layout */
-.shell{max-width:1320px;margin:0 auto;padding:0 20px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"ctrl side" "card side" "maps side";grid-template-rows:auto auto 1fr;gap:14px 20px}
+.shell{max-width:1320px;margin:0 auto;padding:0 20px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"ctrl side" "card side" "maps side" "sb side";grid-template-rows:auto auto auto 1fr;gap:14px 20px}
 .ctrl{grid-area:ctrl}.pcard{grid-area:card}.maps{grid-area:maps}
 .side{grid-area:side;align-self:start;position:sticky;top:72px}
 @media (max-width:980px){
-  .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "card" "side" "maps";grid-template-rows:auto}
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctrl" "card" "side" "maps" "sb";grid-template-rows:auto}
   .side{position:static}
 }
 
@@ -182,6 +182,57 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
 .howto li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:12px;display:grid;place-items:center}
 .howto b{display:block;color:var(--ink);font-size:14px}
 
+/* v2: learn box, 180° warning, glossary, storyboard */
+.pcard,.sb{scroll-margin-top:72px}
+.sel:disabled{opacity:.5;cursor:not-allowed}
+.ib:disabled{opacity:.45;cursor:default}
+.vwarn{position:absolute;left:12px;top:46px;display:none;background:#f59e0b;color:#1a1200;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:calc(100% - 24px)}
+.vwarn.on{display:block}
+.learn{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--soft)}
+.learn .lt{font-size:12px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.learn dl{display:grid;gap:8px}
+.learn dt{font-size:13px;font-weight:700}
+.learn dd{font-size:12px;color:var(--sub);line-height:1.55;margin-top:1px}
+.glb{width:100%;margin-top:10px}
+.mbox.wide{max-width:760px}
+.glead{font-size:13px;color:var(--sub);margin-bottom:12px}
+.gq{width:100%;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--soft);padding:0 13px;font-size:14px;outline:0}
+.gq:focus{border-color:var(--acc)}
+#gcats{margin:10px 0 4px}
+.gi{padding:12px 2px;border-bottom:1px solid var(--line)}
+.gi:last-child{border-bottom:0}
+.gh{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.gh b{font-size:14.5px}
+.gh small{color:var(--sub);font-size:12px}
+.gt{font-size:10.5px;color:var(--acc);background:var(--acc-soft);padding:1px 7px;border-radius:99px;font-weight:700}
+.gh .ib{margin-left:auto}
+.gi p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.6}
+.gnone{color:var(--sub);padding:24px 0;text-align:center}
+.sb{grid-area:sb;align-self:start;padding:16px}
+.sbh{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-bottom:12px}
+.sbh b{font-size:17px;font-weight:900}
+.sbh small{color:var(--sub);font-size:12.5px}
+.sbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sbbar .sel{max-width:100%}
+.sbsp{flex:1}
+.sbdesc{font-size:12.5px;color:var(--sub);margin-top:12px;background:var(--soft);padding:10px 12px;border-radius:10px;line-height:1.6}
+.sbdesc[hidden]{display:none}
+.sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:12px}
+.cut{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card);display:flex;flex-direction:column}
+.cut:hover{border-color:var(--acc)}
+.cut.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.cth{position:relative;background:var(--stage);aspect-ratio:16/9}
+.cth img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cn{position:absolute;left:6px;top:6px;background:rgba(20,22,26,.8);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+.cw{position:absolute;right:6px;top:6px;background:#f59e0b;color:#1a1200;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px}
+.cut p{font-size:11.5px;padding:7px 9px 0;line-height:1.45;flex:1}
+.cb{display:flex;gap:4px;padding:6px 8px 8px;justify-content:flex-end}
+.cb button{border:1px solid var(--line);background:var(--card);border-radius:7px;width:30px;height:26px;font-size:11px;color:var(--sub)}
+.cb button:hover{color:var(--ink);border-color:var(--sub)}
+.sbempty{color:var(--sub);font-size:13px;text-align:center;padding:26px 10px 12px}
+.sbempty[hidden]{display:none}
+@media (max-width:640px){.sbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sbsp{display:none}}
+
 @media (max-width:640px){
   .topin{padding:8px 16px}.hero,.shell,.foot .fin{padding-left:16px;padding-right:16px}
   .logo .lt,.nb .hide-m{display:none}
@@ -203,6 +254,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
         <svg class="ico i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="ico i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>
+      <button class="nb" id="glossOpen" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg><span class="hide-m" data-i18n="gloss"></span></button>
       <button class="nb" id="howOpen" type="button"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01"/></svg><span class="hide-m" data-i18n="how"></span></button>
       <label class="nb"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         <select id="langSel" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select></label>
@@ -236,6 +288,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
         <div class="grid3"></div>
         <div class="vchip" id="vchip"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg><span></span></div>
         <div class="vrec" id="vrec"><i></i><span>REC 0:00</span></div>
+        <div class="vwarn" id="vwarn" data-i18n="warn180"></div>
         <div class="vlabel" id="vlabel"></div>
         <div class="loading" id="loading" data-i18n="loading"></div>
       </div>
@@ -288,8 +341,24 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
     </figure>
   </div>
 
+  <section class="card sb" id="sb">
+    <div class="sbh"><b data-i18n="sbTitle"></b><small data-i18n="sbSub"></small></div>
+    <div class="sbbar">
+      <button class="ib dark" id="sbAdd" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="sbAdd"></span></button>
+      <select class="sel" id="recSel" aria-label="recipe"></select>
+      <span class="sbsp"></span>
+      <button class="ib" id="sbCopy" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i18n="sbCopy"></span></button>
+      <button class="ib" id="sbSave" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="sbSave"></span></button>
+      <button class="ib" id="sbClear" type="button"><span data-i18n="sbClear"></span></button>
+    </div>
+    <p class="sbdesc" id="recDesc" hidden></p>
+    <div class="sbgrid" id="sbList"></div>
+    <p class="sbempty" id="sbEmpty" data-i18n="sbEmpty"></p>
+  </section>
+
   <aside class="card side">
     <h2 data-i18n="panel"></h2>
+    <div class="frow"><span data-i18n="shot"></span><select class="sel" id="shotSel"></select></div>
     <div class="frow"><span data-i18n="size"></span><select class="sel" id="sizeSel"></select></div>
     <div class="frow"><span data-i18n="angle"></span><select class="sel" id="angleSel"></select></div>
     <div class="frow"><span data-i18n="face"></span><select class="sel" id="faceSel"></select></div>
@@ -303,6 +372,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
       <div class="lh"><span data-i18n="dutch"></span><b id="tlv" data-i18n-title="dblZero">0°</b></div>
       <input type="range" id="tlr" min="-45" max="45" step="1" value="0" aria-label="dutch">
     </div>
+    <div class="learn"><p class="lt" data-i18n="learn"></p><dl id="learnList"></dl></div>
+    <button class="ib glb" id="glossOpen2" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg><span data-i18n="glossAll"></span></button>
     <p class="note" data-i18n="panelNote"></p>
   </aside>
 </div>
@@ -314,6 +385,16 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer}
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="howTitle">
     <div class="mhead"><h2 id="howTitle" data-i18n="how"></h2><button class="mx" id="howClose" type="button" aria-label="close">×</button></div>
     <ol class="howto" id="howList"></ol>
+  </div>
+</div>
+
+<div class="modal" id="glossModal" hidden>
+  <div class="mbox wide" role="dialog" aria-modal="true" aria-labelledby="glossTitle">
+    <div class="mhead"><h2 id="glossTitle" data-i18n="gloss"></h2><button class="mx" id="glossClose" type="button" aria-label="close">×</button></div>
+    <p class="glead" data-i18n="glossLead"></p>
+    <input class="gq" id="gq" type="search" data-i18n-ph="glossPh" autocomplete="off">
+    <div class="chips" id="gcats"></div>
+    <div class="glist" id="glist"></div>
   </div>
 </div>
 
@@ -335,54 +416,148 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ================= data ================= */
 // cy: aim height (m), h: vertical frame height (m), w1/w2: minimum frame width for one / two people (m)
+// d: 설명 — 어떤 느낌을 주고 언제 쓰는지
 const SIZES=[
- {ko:'익스트림 롱샷',en:'Extreme Long Shot',ab:'ELS',cy:1.3,h:15,w1:8,w2:16,pr:'extreme long shot, the figure is tiny inside a vast environment'},
- {ko:'롱샷',en:'Long Shot',ab:'LS',cy:.95,h:4.4,w1:2.2,w2:4.6,pr:'long shot, full figure with generous space around'},
- {ko:'풀샷',en:'Full Shot',ab:'FS',cy:.9,h:2.15,w1:1.0,w2:2.1,pr:'full shot, whole body from head to feet'},
- {ko:'니샷',en:'Medium Long Shot',ab:'MLS',cy:1.2,h:1.62,w1:.85,w2:1.8,pr:'medium long shot, framed from the knees up'},
- {ko:'웨이스트샷',en:'Medium Shot',ab:'MS',cy:1.4,h:1.05,w1:.72,w2:1.5,pr:'medium shot, framed from the waist up'},
- {ko:'바스트샷',en:'Medium Close-Up',ab:'MCU',cy:1.55,h:.72,w1:.58,w2:1.35,pr:'medium close-up, framed from the chest up'},
- {ko:'클로즈업',en:'Close-Up',ab:'CU',cy:1.63,h:.44,w1:.4,w2:1.2,pr:'close-up on the face and shoulders'},
- {ko:'빅 클로즈업',en:'Big Close-Up',ab:'BCU',cy:1.665,h:.27,w1:.27,w2:1.1,pr:'big close-up, the face fills the frame'},
- {ko:'익스트림 클로즈업',en:'Extreme Close-Up',ab:'ECU',cy:1.672,h:.11,w1:.16,w2:1.0,pr:'extreme close-up on the eyes'},
+ {ko:'익스트림 롱샷',en:'Extreme Long Shot',ab:'ELS',cy:1.3,h:15,w1:8,w2:16,pr:'extreme long shot, the figure is tiny inside a vast environment',
+  d:{ko:'광활한 공간 속 아주 작은 인물. 고립감·스케일·여정의 시작을 보여줄 때 써요.',en:'A tiny figure in a vast space — isolation, scale, the start of a journey.'}},
+ {ko:'롱샷',en:'Long Shot',ab:'LS',cy:.95,h:4.4,w1:2.2,w2:4.6,pr:'long shot, full figure with generous space around',
+  d:{ko:'전신과 주변 환경이 함께 보여요. 인물이 어디서 무엇을 하는지 알려줘요.',en:'Full body plus surroundings — where the subject is and what they are doing.'}},
+ {ko:'풀샷',en:'Full Shot',ab:'FS',cy:.9,h:2.15,w1:1.0,w2:2.1,pr:'full shot, whole body from head to feet',
+  d:{ko:'머리부터 발끝까지 꽉 차게. 의상·자세·전신 동작이 중요할 때.',en:'Head to toe — when outfit, posture or full-body action matters.'}},
+ {ko:'니샷',en:'Medium Long Shot',ab:'MLS',cy:1.2,h:1.62,w1:.85,w2:1.8,pr:'medium long shot, framed from the knees up',
+  d:{ko:'무릎 위. 서부극에서 허리춤 총까지 보여줘 "아메리칸 샷"이라고도 해요. 서서 나누는 대화·걷는 장면.',en:'Knees up, a.k.a. the "American shot" — standing conversations, walking.'}},
+ {ko:'웨이스트샷',en:'Medium Shot',ab:'MS',cy:1.4,h:1.05,w1:.72,w2:1.5,pr:'medium shot, framed from the waist up',
+  d:{ko:'허리 위. 대화·인터뷰·브이로그의 기본이에요. 표정과 손짓이 함께 보여요.',en:'Waist up — the default for dialogue, interviews and vlogs; face and gestures together.'}},
+ {ko:'바스트샷',en:'Medium Close-Up',ab:'MCU',cy:1.55,h:.72,w1:.58,w2:1.35,pr:'medium close-up, framed from the chest up',
+  d:{ko:'가슴 위. 감정이 잘 보이면서도 답답하지 않아요. 인터뷰·리액션 컷.',en:'Chest up — emotion reads clearly without feeling cramped; interviews, reactions.'}},
+ {ko:'클로즈업',en:'Close-Up',ab:'CU',cy:1.63,h:.44,w1:.4,w2:1.2,pr:'close-up on the face and shoulders',
+  d:{ko:'얼굴과 어깨. 감정을 강조하는 핵심 컷이에요. 관객이 인물에게 몰입해요.',en:'Face and shoulders — the key emotional shot that pulls the audience in.'}},
+ {ko:'빅 클로즈업',en:'Big Close-Up',ab:'BCU',cy:1.665,h:.27,w1:.27,w2:1.1,pr:'big close-up, the face fills the frame',
+  d:{ko:'얼굴이 화면을 꽉 채워요. 강한 긴장·결심·눈물 같은 결정적인 순간.',en:'The face fills the frame — tension, resolve, tears.'}},
+ {ko:'익스트림 클로즈업',en:'Extreme Close-Up',ab:'ECU',cy:1.672,h:.11,w1:.16,w2:1.0,pr:'extreme close-up on the eyes',
+  d:{ko:'눈·입술처럼 얼굴 일부만. 극도의 긴장이나 디테일을 강조해요.',en:'Only the eyes or lips — extreme tension or detail.'}},
 ];
 // t:'h' fixed camera height (m) / t:'e' elevation angle (deg)
 const ANGLES=[
- {ko:'아이레벨',en:'Eye Level',t:'h',v:1.64,pr:'eye-level camera'},
- {ko:'하이앵글',en:'High Angle',t:'e',v:30,pr:'high-angle shot looking down on the subject'},
- {ko:'로우앵글',en:'Low Angle',t:'e',v:-22,pr:'low-angle shot looking up at the subject'},
- {ko:'버즈아이',en:"Bird's-Eye",t:'e',v:60,pr:"bird's-eye view from well above"},
- {ko:'탑샷 (수직 부감)',en:'Overhead',t:'e',v:88,pr:'overhead top-down shot, camera pointing straight down'},
- {ko:'웜즈아이',en:"Worm's-Eye",t:'e',v:-65,pr:"worm's-eye view from near the ground, looking steeply up"},
- {ko:'더치 앵글',en:'Dutch Angle',t:'h',v:1.64,roll:18,pr:'dutch angle with a tilted horizon'},
- {ko:'힙레벨',en:'Hip Level',t:'h',v:.95,pr:'hip-level camera at waist height'},
- {ko:'그라운드레벨',en:'Ground Level',t:'h',v:.12,pr:'ground-level camera resting on the floor'},
+ {ko:'아이레벨',en:'Eye Level',t:'h',v:1.64,pr:'eye-level camera',
+  d:{ko:'눈높이에서 수평으로. 가장 중립적이고 자연스러워 관객이 인물과 대등하게 느껴요.',en:'Level with the eyes — neutral and natural; the audience feels equal to the subject.'}},
+ {ko:'하이앵글',en:'High Angle',t:'e',v:30,pr:'high-angle shot looking down on the subject',
+  d:{ko:'위에서 내려다봐요. 인물이 작고 약하거나 외로워 보여요.',en:'Looking down — the subject seems small, vulnerable or lonely.'}},
+ {ko:'로우앵글',en:'Low Angle',t:'e',v:-22,pr:'low-angle shot looking up at the subject',
+  d:{ko:'아래에서 올려다봐요. 인물이 크고 당당하거나 위압적으로 보여요. 영웅 등장.',en:'Looking up — powerful, heroic or threatening.'}},
+ {ko:'버즈아이',en:"Bird's-Eye",t:'e',v:60,pr:"bird's-eye view from well above",
+  d:{ko:'높은 곳에서 크게 내려다봐요. 동선·배치 등 상황 전체를 보여줄 때.',en:'From high above — shows layout, movement and the whole situation.'}},
+ {ko:'탑샷 (수직 부감)',en:'Overhead',t:'e',v:88,pr:'overhead top-down shot, camera pointing straight down',
+  d:{ko:'바로 위에서 수직으로. 그래픽적인 느낌. 음식·책상·누워 있는 인물.',en:'Straight down — graphic, god\'s-eye; food, desks, people lying down.'}},
+ {ko:'웜즈아이',en:"Worm's-Eye",t:'e',v:-65,pr:"worm's-eye view from near the ground, looking steeply up",
+  d:{ko:'바닥에서 하늘로. 거대함·위압감을 극대화하거나 독특한 시점을 만들어요.',en:'From the ground up — maximizes scale and dominance.'}},
+ {ko:'더치 앵글',en:'Dutch Angle',t:'h',v:1.64,roll:18,pr:'dutch angle with a tilted horizon',
+  d:{ko:'수평선을 기울여요. 불안·혼란·긴장감, "뭔가 잘못됐다"는 신호.',en:'A tilted horizon — unease, confusion, something is wrong.'}},
+ {ko:'힙레벨',en:'Hip Level',t:'h',v:.95,pr:'hip-level camera at waist height',
+  d:{ko:'허리 높이. 서부극 결투, 걷는 발걸음, 아이 눈높이에 가까운 시선.',en:'Waist height — western standoffs, walking, close to a child\'s view.'}},
+ {ko:'그라운드레벨',en:'Ground Level',t:'h',v:.12,pr:'ground-level camera resting on the floor',
+  d:{ko:'카메라를 바닥에 내려놓은 높이. 발걸음·질주·바닥 디테일.',en:'Camera on the floor — footsteps, running, ground detail.'}},
 ];
 const DUTCH=6;
 const FACES=[
- {ko:'정면',en:'Front',v:0,pr:'subject facing the camera'},
- {ko:'3/4 측면',en:'Three-Quarter',v:45,pr:'three-quarter view'},
- {ko:'측면 (프로필)',en:'Profile',v:90,pr:'side profile'},
- {ko:'3/4 뒷모습',en:'Three-Quarter Back',v:135,pr:'three-quarter back view, partly turned away'},
- {ko:'뒷모습',en:'Back',v:180,pr:'seen from behind, subject facing away from the camera'},
+ {ko:'정면',en:'Front',v:0,pr:'subject facing the camera',d:{ko:'관객과 정면으로 마주봐요. 직접 말 거는 느낌, 인터뷰·증명사진.',en:'Facing the audience — direct address, interviews.'}},
+ {ko:'3/4 측면',en:'Three-Quarter',v:45,pr:'three-quarter view',d:{ko:'가장 입체적이고 자연스러운 얼굴 방향. 인물 촬영의 기본이에요.',en:'The most dimensional, natural angle — the portrait default.'}},
+ {ko:'측면 (프로필)',en:'Profile',v:90,pr:'side profile',d:{ko:'옆모습. 관찰자 시점의 거리감, 두 사람이 마주볼 때.',en:'Side view — observational distance, two people facing each other.'}},
+ {ko:'3/4 뒷모습',en:'Three-Quarter Back',v:135,pr:'three-quarter back view, partly turned away',d:{ko:'등 뒤에서 살짝. 인물이 바라보는 것을 관객도 함께 보게 해요.',en:'Slightly from behind — we see what they see.'}},
+ {ko:'뒷모습',en:'Back',v:180,pr:'seen from behind, subject facing away from the camera',d:{ko:'뒷모습. 미지의 인물, 떠남·여운, 무언가를 마주하는 순간.',en:'From behind — mystery, departure, facing something.'}},
 ];
 const MOVES=[
- {id:null,ko:'고정 (무빙 없음)',en:'Static',pr:''},
- {id:'pan',ko:'팬 (좌→우)',en:'Pan L→R',pr:'the camera pans slowly from left to right'},
- {id:'tilt',ko:'틸트 업',en:'Tilt Up',pr:'the camera tilts up'},
- {id:'din',ko:'달리 인',en:'Dolly In',pr:'slow dolly-in toward the subject'},
- {id:'dout',ko:'달리 아웃',en:'Dolly Out',pr:'slow dolly-out away from the subject'},
- {id:'zin',ko:'줌 인',en:'Zoom In',pr:'slow optical zoom in'},
- {id:'zout',ko:'줌 아웃',en:'Zoom Out',pr:'slow optical zoom out'},
- {id:'truck',ko:'트럭 (좌→우)',en:'Truck L→R',pr:'lateral tracking shot, the camera trucks sideways from left to right'},
- {id:'ped',ko:'페데스탈 업',en:'Pedestal Up',pr:'the camera rises straight up (pedestal up)'},
- {id:'arc',ko:'아크',en:'Arc',pr:'the camera arcs around the subject'},
- {id:'orbit',ko:'360° 오빗',en:'360° Orbit',pr:'the camera orbits a full 360 degrees around the subject'},
- {id:'crane',ko:'크레인 업',en:'Crane Up',pr:'crane shot rising up and pulling back'},
- {id:'dz',ko:'달리 줌 (버티고)',en:'Dolly Zoom',pr:'dolly zoom (vertigo effect): the background warps while the subject keeps its size'},
- {id:'roll',ko:'롤',en:'Roll',pr:'the camera rolls, rotating the frame'},
- {id:'hand',ko:'핸드헬드',en:'Handheld',pr:'handheld camera with natural, subtle shake'},
- {id:'drone',ko:'드론 상승 리빌',en:'Drone Rise',pr:'aerial drone shot rising up and back to reveal the surroundings'},
+ {id:null,ko:'고정 (무빙 없음)',en:'Static',pr:'',d:{ko:'삼각대에 고정. 안정감을 주고 인물의 움직임에 집중하게 해요.',en:'Locked on a tripod — stable; keeps focus on the action.'}},
+ {id:'pan',ko:'팬 (좌→우)',en:'Pan L→R',pr:'the camera pans slowly from left to right',d:{ko:'카메라 위치는 그대로, 고개만 좌우로 돌려요. 공간을 훑거나 인물을 따라가요.',en:'Camera stays put and turns sideways — scan a space or follow someone.'}},
+ {id:'tilt',ko:'틸트 업',en:'Tilt Up',pr:'the camera tilts up',d:{ko:'제자리에서 고개를 위아래로. 높은 건물이나 인물을 아래부터 소개해요.',en:'Camera stays put and tilts — reveal something tall.'}},
+ {id:'din',ko:'달리 인',en:'Dolly In',pr:'slow dolly-in toward the subject',d:{ko:'카메라가 실제로 다가가요. 집중·깨달음·긴장 고조.',en:'The camera physically moves closer — focus, realization, rising tension.'}},
+ {id:'dout',ko:'달리 아웃',en:'Dolly Out',pr:'slow dolly-out away from the subject',d:{ko:'카메라가 물러나요. 고립·마무리, 주변 상황 공개.',en:'The camera moves away — isolation, endings, revealing context.'}},
+ {id:'zin',ko:'줌 인',en:'Zoom In',pr:'slow optical zoom in',d:{ko:'렌즈만 당겨요(카메라는 그대로). 다큐·관찰 느낌, 빠르면 충격 효과.',en:'Lens only — documentary feel; fast zooms read as shock.'}},
+ {id:'zout',ko:'줌 아웃',en:'Zoom Out',pr:'slow optical zoom out',d:{ko:'렌즈만 넓혀요. 인물 주변 상황을 드러내요.',en:'Lens only, widening — reveals the surroundings.'}},
+ {id:'truck',ko:'트럭 (좌→우)',en:'Truck L→R',pr:'lateral tracking shot, the camera trucks sideways from left to right',d:{ko:'카메라가 옆으로 평행 이동. 걷는 인물과 나란히 가거나 공간을 소개해요.',en:'Camera slides sideways — walk alongside someone or reveal a space.'}},
+ {id:'ped',ko:'페데스탈 업',en:'Pedestal Up',pr:'the camera rises straight up (pedestal up)',d:{ko:'카메라가 수직으로 올라가요. 인물을 아래에서부터 소개할 때.',en:'Camera rises vertically — reveal a person bottom-up.'}},
+ {id:'arc',ko:'아크',en:'Arc',pr:'the camera arcs around the subject',d:{ko:'인물을 중심으로 반원을 그려요. 입체감과 감정 고조, 고백 장면.',en:'A partial circle around the subject — depth and building emotion.'}},
+ {id:'orbit',ko:'360° 오빗',en:'360° Orbit',pr:'the camera orbits a full 360 degrees around the subject',d:{ko:'인물 주위를 한 바퀴. 화려한 하이라이트, 재회·승리의 순간.',en:'A full circle — a showy highlight for reunions and triumphs.'}},
+ {id:'crane',ko:'크레인 업',en:'Crane Up',pr:'crane shot rising up and pulling back',d:{ko:'높이 올라가며 멀어져요. 장면의 끝, 웅장한 마무리.',en:'Rising and pulling away — grand endings.'}},
+ {id:'dz',ko:'달리 줌 (버티고)',en:'Dolly Zoom',pr:'dolly zoom (vertigo effect): the background warps while the subject keeps its size',d:{ko:'다가가면서 동시에 줌아웃. 인물 크기는 그대로인데 배경이 늘어나 어지러운 충격·깨달음의 순간.',en:'Dolly in while zooming out — the background warps; shock or realization.'}},
+ {id:'roll',ko:'롤',en:'Roll',pr:'the camera rolls, rotating the frame',d:{ko:'화면이 회전해요. 혼란·꿈·장면 전환 효과.',en:'The frame rotates — disorientation, dreams, transitions.'}},
+ {id:'hand',ko:'핸드헬드',en:'Handheld',pr:'handheld camera with natural, subtle shake',d:{ko:'손으로 들고 찍은 흔들림. 현장감·다큐·긴박함.',en:'Handheld shake — immediacy, documentary, urgency.'}},
+ {id:'drone',ko:'드론 상승 리빌',en:'Drone Rise',pr:'aerial drone shot rising up and back to reveal the surroundings',d:{ko:'드론이 올라가며 공간을 드러내요. 오프닝·엔딩, 장소 소개.',en:'A drone rises to reveal the location — openings and endings.'}},
+];
+// 촬영 구도 (연출 유형). n:2 = 두 사람 필요, def = 고를 때 기본값
+const SHOTS=[
+ {id:'std',ko:'기본 구도',en:'Standard',def:{},d:{ko:'아래 메뉴로 샷 사이즈·앵글·방향을 자유롭게 조합해요.',en:'Combine size, angle and facing freely below.'}},
+ {id:'est',ko:'설정샷 (장소 소개)',en:'Establishing Shot',def:{size:0,angle:1,focal:24},d:{ko:'장면 첫머리에 "여기가 어디인지"를 알려주는 넓은 컷. 보통 높은 곳에서 광각으로 찍어요.',en:'The opening wide shot that tells us where we are, usually high and wide.'}},
+ {id:'two',ko:'마주보는 투샷',en:'Facing Two-Shot',n:2,def:{size:3,angle:0,focal:35},d:{ko:'두 사람을 한 화면에. 마주본 옆모습으로 관계와 거리감이 한눈에 보여요.',en:'Two people in one frame, in profile — their relationship at a glance.'}},
+ {id:'ots',ko:'오버더숄더',en:'Over-the-Shoulder',n:2,def:{size:5,angle:0,sx:.2},d:{ko:'한 사람의 어깨 너머로 상대 얼굴을 봐요. 앞사람 어깨가 깊이감을 만드는 대화 장면의 기본.',en:'Over one person\'s shoulder at the other\'s face — the backbone of dialogue.'}},
+ {id:'rots',ko:'리버스 오버더숄더',en:'Reverse OTS',n:2,def:{size:5,angle:0,sx:-.2},d:{ko:'반대편 사람의 어깨 너머. 오버더숄더와 번갈아 붙이면 "샷-리버스샷"이 돼요.',en:'The opposite OTS; cut back and forth for shot–reverse shot.'}},
+ {id:'pov',ko:'POV (인물 시점)',en:'POV',n:2,def:{size:5,angle:0},d:{ko:'인물의 눈으로 보는 시점. 관객이 그 사람이 된 것처럼 몰입해요.',en:'Through a character\'s eyes — the audience becomes them.'}},
+ {id:'ins',ko:'인서트 (손 디테일)',en:'Insert (Hands)',def:{size:7,angle:1},d:{ko:'손·소품 같은 디테일만 따로 보여주는 컷. 반지·편지·휴대폰 화면 등 이야기의 단서.',en:'A detail cutaway — rings, letters, a phone screen.'}},
+];
+const FACE_SHOTS=new Set(['two','ots','rots','pov']);
+const OTS_H=[1.6,2.05,1.25,2.4,2.6,.55,1.6,1.0,.3];
+const LENS_D=[
+ {f:14,ko:'14mm 초광각',en:'14mm Ultra-Wide',d:{ko:'공간이 아주 넓고 원근이 과장돼요. 가까이 찍으면 얼굴이 왜곡돼요. 액션·좁은 실내.',en:'Huge space and exaggerated perspective; faces distort up close. Action, tight interiors.'}},
+ {f:24,ko:'24mm 광각',en:'24mm Wide',d:{ko:'인물과 넓은 배경을 함께 담아요. 설정샷·브이로그·풍경 속 인물.',en:'Subject plus a wide background — establishing shots, vlogs.'}},
+ {f:35,ko:'35mm 준광각',en:'35mm',d:{ko:'사람 눈과 비슷한 자연스러운 시야. 다큐·스트리트·일상 장면의 기본.',en:'Close to human vision — documentary, street, everyday scenes.'}},
+ {f:50,ko:'50mm 표준',en:'50mm Standard',d:{ko:'왜곡이 거의 없는 가장 자연스러운 원근감.',en:'Minimal distortion — the most natural perspective.'}},
+ {f:85,ko:'85mm 인물',en:'85mm Portrait',d:{ko:'얼굴이 예쁘게 나오고 배경이 당겨지며 흐려져요. 인물 클로즈업의 정석.',en:'Flattering faces, compressed blurry background — the portrait classic.'}},
+ {f:135,ko:'135mm 망원',en:'135mm Telephoto',d:{ko:'배경이 크게 압축돼 인물에 시선이 집중돼요. 멀리서 지켜보는 느낌, 감성 클로즈업.',en:'Strong compression isolates the subject — watching from afar, dreamy close-ups.'}},
+];
+function lensInfo(f){let b=LENS_D[0];for(const o of LENS_D)if(Math.abs(Math.log(f/o.f))<Math.abs(Math.log(f/b.f)))b=o;return b}
+// 시뮬레이터 밖의 영상 용어 (구도 원칙 · 편집 · 빛과 화면)
+const GLOSS=[
+ {cat:'comp',ko:'3분할 법칙',en:'Rule of Thirds',demo:'thirds',d:{ko:'화면을 가로세로 3등분해 선이 만나는 지점에 인물·눈을 두면 안정적이고 보기 좋아요.',en:'Split the frame 3×3 and place the subject or eyes on the intersections.'}},
+ {cat:'comp',ko:'리드룸 (노즈룸)',en:'Lead Room',demo:'thirds',d:{ko:'인물이 바라보거나 움직이는 방향에 여백을 더 줘요. 반대로 두면 갇히고 불안한 느낌이 나요.',en:'Leave space in the direction the subject looks or moves; the opposite feels trapped.'}},
+ {cat:'comp',ko:'헤드룸',en:'Headroom',d:{ko:'머리 위 여백. 너무 많으면 인물이 가라앉아 보이고, 없으면 답답해요. 클로즈업일수록 줄여요.',en:'Space above the head — too much sinks the subject, none feels cramped.'}},
+ {cat:'comp',ko:'중앙 · 대칭 구도',en:'Symmetry',demo:'center',d:{ko:'인물을 정중앙에. 정적이고 단단하거나, 묘하게 긴장된 느낌.',en:'Dead center — static, formal, sometimes eerie.'}},
+ {cat:'comp',ko:'180도 규칙',en:'180° Rule',demo:'line',d:{ko:'두 인물을 잇는 가상의 선을 넘지 말고 한쪽에서만 찍어야 컷이 바뀌어도 시선 방향이 헷갈리지 않아요.',en:'Keep the camera on one side of the line between two people so eyelines stay consistent.'}},
+ {cat:'comp',ko:'30도 규칙',en:'30° Rule',d:{ko:'같은 인물을 연달아 찍을 땐 각도를 30도 이상 바꾸거나 사이즈를 크게 바꿔야 튀는 컷이 안 생겨요.',en:'Change angle by 30°+ (or size a lot) between consecutive shots of the same subject.'}},
+ {cat:'comp',ko:'전경 걸치기',en:'Foreground Framing',demo:{count:2,shot:'ots'},d:{ko:'앞쪽에 사람·사물을 걸쳐 화면에 깊이감을 만들어요. 오버더숄더가 대표적이에요.',en:'Put something in the foreground to add depth — the OTS is the classic example.'}},
+ {cat:'comp',ko:'아이라인 매치',en:'Eyeline Match',demo:{count:2,shot:'pov'},d:{ko:'인물이 어딘가를 보는 컷 다음에 그 대상을 보여주면, 관객은 "저걸 보고 있구나" 하고 이어서 이해해요.',en:'Cut from someone looking to what they see; the audience links the two.'}},
+ {cat:'edit',ko:'샷-리버스샷',en:'Shot–Reverse Shot',demo:'recipe0',d:{ko:'대화하는 두 사람을 번갈아 보여주는 편집. 오버더숄더 두 컷을 교차하는 게 기본이에요.',en:'Alternate between two speakers, usually with a pair of OTS shots.'}},
+ {cat:'edit',ko:'컷어웨이',en:'Cutaway',d:{ko:'주요 장면 중간에 다른 것(손·소품·주변)을 잠깐 보여줘요. 편집점을 숨기거나 정보를 줄 때.',en:'Briefly cut to something else — hides edits or adds information.'}},
+ {cat:'edit',ko:'매치컷',en:'Match Cut',d:{ko:'모양이나 움직임이 닮은 두 화면을 이어 붙여 자연스럽고 인상적으로 장면을 바꿔요.',en:'Join two shots with matching shapes or motion for a striking transition.'}},
+ {cat:'edit',ko:'매치 온 액션',en:'Match on Action',d:{ko:'동작 중간에 앵글을 바꿔 이어요. 문고리를 잡는 손 → 문을 열고 들어오는 인물.',en:'Cut mid-action to a new angle — hand on the handle, then the door opening.'}},
+ {cat:'edit',ko:'점프컷',en:'Jump Cut',d:{ko:'같은 구도에서 시간을 건너뛰어 붙여요. 유튜브·브이로그의 빠른 리듬, 혹은 불안한 느낌.',en:'Skip time within the same framing — fast vlog rhythm or unease.'}},
+ {cat:'edit',ko:'J컷 · L컷',en:'J-Cut · L-Cut',d:{ko:'다음 장면 소리가 먼저 들리거나(J컷) 이전 장면 소리가 이어져요(L컷). 장면이 부드럽게 연결돼요.',en:'Audio leads (J) or trails (L) the picture for smooth scene changes.'}},
+ {cat:'edit',ko:'교차편집',en:'Cross-Cutting',d:{ko:'다른 곳에서 동시에 벌어지는 두 사건을 번갈아 보여줘요. 긴장감·동시성.',en:'Alternate between two simultaneous events — tension and parallel action.'}},
+ {cat:'edit',ko:'몽타주',en:'Montage',d:{ko:'짧은 컷을 음악과 함께 이어 시간 흐름이나 성장을 압축해 보여줘요.',en:'Short shots strung to music to compress time or growth.'}},
+ {cat:'edit',ko:'디졸브 · 페이드',en:'Dissolve · Fade',d:{ko:'두 화면이 서서히 겹치거나(디졸브) 검게 사라져요(페이드). 시간 경과·마무리.',en:'Blend into the next shot (dissolve) or to black (fade) — time passing, endings.'}},
+ {cat:'edit',ko:'롱테이크 (원테이크)',en:'Long Take',d:{ko:'끊지 않고 길게 찍어요. 현장감과 몰입, 배우의 연기를 그대로.',en:'One long uninterrupted shot — presence and immersion.'}},
+ {cat:'edit',ko:'휩팬',en:'Whip Pan',d:{ko:'아주 빠르게 팬해서 흐려진 화면으로 다음 장면에 넘어가요.',en:'A very fast pan whose blur becomes the transition.'}},
+ {cat:'light',ko:'심도 · 아웃포커스',en:'Depth of Field',d:{ko:'초점이 맞는 범위. 얕으면(망원·조리개 개방) 배경이 흐려지고, 깊으면 앞뒤가 모두 선명해요.',en:'How much is in focus — shallow blurs the background, deep keeps all sharp.'}},
+ {cat:'light',ko:'랙 포커스',en:'Rack Focus',d:{ko:'찍는 도중 초점을 앞 인물에서 뒤 인물(또는 반대)로 옮겨 관객의 시선을 이동시켜요.',en:'Shift focus between subjects mid-shot to move the viewer\'s attention.'}},
+ {cat:'light',ko:'보케',en:'Bokeh',d:{ko:'흐려진 배경 속 동그란 빛망울. 감성적인 분위기.',en:'The soft, round highlights in a blurred background.'}},
+ {cat:'light',ko:'슬로모션',en:'Slow Motion',d:{ko:'60·120fps처럼 높은 프레임으로 찍어 느리게 재생해요. 감정적인 순간·결정적 동작.',en:'Shoot at high frame rates and play back slowly — emotional or key moments.'}},
+ {cat:'light',ko:'타임랩스',en:'Time-lapse',d:{ko:'긴 시간을 빠르게 압축. 하늘·도시·준비 과정.',en:'Compress long periods — skies, cities, preparations.'}},
+ {cat:'light',ko:'프레임레이트',en:'Frame Rate',d:{ko:'1초에 담는 장면 수. 24fps는 영화 느낌, 30fps는 방송·일상, 60fps는 부드러운 움직임.',en:'Frames per second — 24 cinematic, 30 broadcast, 60 smooth.'}},
+ {cat:'light',ko:'셔터 180도 법칙',en:'180° Shutter Rule',d:{ko:'셔터 속도를 프레임레이트의 두 배로(24fps면 1/50초). 사람 눈에 자연스러운 움직임 흐림이 생겨요.',en:'Shutter at double the frame rate (1/50 for 24fps) for natural motion blur.'}},
+ {cat:'light',ko:'하이키 · 로우키',en:'High-key · Low-key',d:{ko:'밝고 그림자 적은 조명(로맨스·광고) vs 어둡고 대비 강한 조명(스릴러·누아르).',en:'Bright, soft lighting (romance, ads) vs dark, contrasty lighting (thrillers).'}},
+ {cat:'light',ko:'골든아워 · 블루아워',en:'Golden · Blue Hour',d:{ko:'해 뜬 직후·지기 직전의 따뜻한 빛(골든아워)과 해 진 직후 푸른 빛(블루아워).',en:'Warm light around sunrise/sunset, and the blue light just after sunset.'}},
+ {cat:'light',ko:'역광 · 실루엣',en:'Backlight · Silhouette',d:{ko:'빛을 인물 뒤에 두면 윤곽이 빛나고, 더 강하면 검은 실루엣이 돼요.',en:'Light from behind gives a glowing rim — or a black silhouette.'}},
+ {cat:'light',ko:'3점 조명',en:'Three-Point Lighting',d:{ko:'키라이트(주광)·필라이트(그림자 채움)·백라이트(윤곽)로 인물을 입체적으로 비추는 기본 조명.',en:'Key, fill and back light — the basic setup for shaping a subject.'}},
+];
+// 장면 레시피: 컷 묶음
+const RECIPES=[
+ {ko:'대화 장면 (샷-리버스샷)',en:'Dialogue (shot–reverse shot)',
+  d:{ko:'설정샷으로 장소를 보여주고 → 투샷으로 관계를 → 어깨너머 컷을 번갈아 붙여 대화를 이어가요. 마지막엔 클로즈업으로 감정을 강조해요. 모든 컷을 180도 라인 한쪽에서 찍었어요.',en:'Establish the place, show the pair, then alternate OTS shots and tighten to close-ups — all on one side of the 180° line.'},
+  cuts:[{count:2,shot:'est'},{count:2,shot:'two'},{count:2,shot:'ots'},{count:2,shot:'rots'},{count:2,shot:'ots',size:6},{count:2,shot:'rots',size:6}]},
+ {ko:'인물 등장 (히어로 리빌)',en:'Hero reveal',
+  d:{ko:'멀리서 작게 시작해 로우앵글로 다가가며 점점 크게. 인물을 당당하고 특별하게 소개하는 공식이에요.',en:'Start small and far, then move in from a low angle to make the subject feel heroic.'},
+  cuts:[{size:0,angle:2,focal:24},{size:1,angle:2,move:'din'},{size:4,angle:2,face:1,move:'arc'},{size:6,angle:2,focal:50,move:'zin'}]},
+ {ko:'감정 고조',en:'Building emotion',
+  d:{ko:'사이즈를 점점 좁혀 관객을 인물에게 끌어당긴 뒤, 마지막에 하이앵글로 물러나 여운을 남겨요.',en:'Tighten shot by shot to pull the audience in, then pull back high for the aftermath.'},
+  cuts:[{size:4},{size:5,move:'din',focal:50},{size:6,focal:85,face:1},{size:8,focal:85},{size:1,angle:1,move:'dout'}]},
+ {ko:'웨딩 · 돌잔치 영상',en:'Wedding / party film',
+  d:{ko:'드론으로 장소를 열고 → 두 사람의 관계 → 손 디테일(반지) → 정면 투샷 → 오빗 하이라이트 → 크레인 엔딩.',en:'Open with a drone, show the couple, a hands insert, a front two-shot, an orbit highlight and a crane ending.'},
+  cuts:[{count:2,shot:'est',move:'drone'},{count:2,shot:'two',move:'arc'},{count:2,shot:'ins'},{count:2,size:4,focal:50},{count:2,size:2,move:'orbit'},{count:2,size:1,move:'crane'}]},
+ {ko:'긴장 · 서스펜스',en:'Suspense',
+  d:{ko:'하이앵글과 뒷모습·핸드헬드로 불안을 만들고, 더치 앵글과 달리 줌으로 충격, 익스트림 클로즈업으로 절정.',en:'Build unease with high angles, backs and handheld; shock with dutch and dolly zoom; peak on an ECU.'},
+  cuts:[{size:1,angle:1},{size:4,face:4,move:'hand'},{size:5,angle:6},{size:6,move:'dz'},{size:8,focal:85}]},
+ {ko:'릴스 · 뮤직비디오',en:'Reels / music video',
+  d:{ko:'짧고 역동적인 컷 위주. 핸드헬드·오빗·롤·광각 로우앵글·트럭을 섞어 리듬감을 만들어요. 9:16으로 바꿔 보세요.',en:'Short, dynamic cuts mixing handheld, orbit, roll, wide low angles and trucking. Try 9:16.'},
+  cuts:[{size:6,move:'hand'},{size:2,focal:24,move:'orbit'},{size:4,angle:6,move:'roll'},{size:1,angle:5,focal:14},{size:5,move:'truck'}]},
 ];
 const CASTS={
  1:[{k:'w',ko:'여자',en:'Woman',pr:'a woman'},{k:'m',ko:'남자',en:'Man',pr:'a man'}],
@@ -423,13 +598,47 @@ en:{brand:'Camera Angle <b>Simulator</b>',title:'Camera Angle Simulator',lead:'M
  tilt:'Tilt',recorded:'Recorded move',
  steps:[['Pick cast and ratio','Choose 1 or 2 people, gender and aspect ratio (16:9 · 9:16 · 1:1) at the top.'],['Pick the framing','Use the panel to choose shot size, camera angle, facing, move and lens. Changing the lens keeps the framing and moves the camera instead.'],['Adjust in the preview','Drag the preview to push the subject off-center (snaps to thirds). Double-click re-centers; the mouse wheel changes distance.'],['Top view','Drag the camera icon to change direction and distance; drag the blue dot in front of the subject to turn them.'],['Side view','Drag the camera to change height and distance, drag ⊕ to change where it aims. It snaps near eye height.'],['Take it with you','Copy the prompt in the format of your AI model, save the image or copy it straight into a chat.'],['Record a move','Press record, move things around in the preview or diagrams, then stop: a video is saved and a move prompt is written from what you did.']]},
 };
+Object.assign(I18N.ko,{
+ lead:'카메라 위치·높이·렌즈를 바꾸면 그 구도에 맞는 AI 영상·이미지 프롬프트가 바로 만들어져요. 모르는 촬영 용어는 설명과 [보기]로 익히고, 컷을 모아 콘티까지 짤 수 있어요.',
+ shot:'촬영 구도',learn:'지금 고른 기법은요',gloss:'용어 사전',glossAll:'영상 용어 사전 열기',glossPh:'용어 검색 (예: 달리, 오버더숄더, 점프컷)',
+ glossLead:'촬영·편집·조명에서 자주 듣는 용어를 쉽게 풀었어요. [보기]를 누르면 시뮬레이터에서 바로 확인할 수 있어요.',demo:'보기',noResult:'검색 결과가 없어요',
+ c_all:'전체',c_size:'샷 사이즈',c_angle:'앵글',c_face:'인물 방향',c_shot:'촬영 구도',c_move:'카메라 무빙',c_lens:'렌즈',c_comp:'구도 원칙',c_edit:'편집',c_light:'빛 · 화면 · 속도',
+ sbTitle:'콘티 (스토리보드)',sbSub:'컷을 모아 장면 순서를 짜고, 프롬프트를 한 번에 가져가세요.',sbAdd:'지금 화면을 컷으로 추가',recPick:'장면 레시피 불러오기…',
+ sbCopy:'전체 프롬프트 복사',sbSave:'콘티 이미지 저장',sbClear:'비우기',
+ sbEmpty:'아직 컷이 없어요. 구도를 잡고 [컷으로 추가]를 누르거나, 장면 레시피를 불러와 보세요.',sbAdded:'#{n} 컷을 추가했어요',
+ sbLoadedR:'레시피 {n}컷을 불러왔어요. 컷을 누르면 그 구도로 바뀌어요',sbCopied:'{n}개 컷의 프롬프트를 복사했어요',sbSaved:'콘티 이미지를 저장했어요',
+ sbReplace:'지금 콘티를 지우고 레시피로 바꿀까요?',sbClearQ:'콘티의 모든 컷을 지울까요?',sbFull:'저장 공간이 부족해 콘티를 브라우저에 저장하지 못했어요',
+ sbL:'앞으로',sbR:'뒤로',sbX:'삭제',cutsUnit:'컷',
+ warn180:'⚠ 180° 라인을 넘었어요 · 두 사람의 시선 방향이 뒤바뀌어 보여요',line180:'180° 라인',
+ demoLine:'탑뷰의 주황 점선이 180° 라인이에요. 카메라를 선 너머로 끌어 보세요',demoThirds:'3분할 격자 교차점에 인물을 둔 예시예요',rule180:'180도 규칙',
+});
+Object.assign(I18N.en,{
+ lead:'Move the camera, change its height and lens, and an AI video/image prompt for that exact framing is written instantly. Learn unfamiliar film terms with explanations and live demos, and build a storyboard from your shots.',
+ shot:'Shot type',learn:'What you picked',gloss:'Glossary',glossAll:'Open the film glossary',glossPh:'Search terms (e.g. dolly, OTS, jump cut)',
+ glossLead:'Common camera, editing and lighting terms in plain words. Press [Show] to see it in the simulator.',demo:'Show',noResult:'No matching terms',
+ c_all:'All',c_size:'Shot size',c_angle:'Angle',c_face:'Facing',c_shot:'Shot type',c_move:'Camera move',c_lens:'Lens',c_comp:'Composition',c_edit:'Editing',c_light:'Light · Image · Speed',
+ sbTitle:'Storyboard',sbSub:'Collect shots into a sequence and take all the prompts at once.',sbAdd:'Add current shot',recPick:'Load a scene recipe…',
+ sbCopy:'Copy all prompts',sbSave:'Save board image',sbClear:'Clear',
+ sbEmpty:'No shots yet. Frame something and press [Add current shot], or load a scene recipe.',sbAdded:'Added shot #{n}',
+ sbLoadedR:'Loaded a {n}-shot recipe. Click a shot to jump to it',sbCopied:'Copied prompts for {n} shots',sbSaved:'Storyboard image saved',
+ sbReplace:'Replace the current storyboard with this recipe?',sbClearQ:'Remove every shot from the storyboard?',sbFull:'Not enough browser storage to keep the storyboard',
+ sbL:'Move earlier',sbR:'Move later',sbX:'Delete',cutsUnit:' shots',
+ warn180:'⚠ Crossed the 180° line · the eyelines flip',line180:'180° line',
+ demoLine:'The orange dashed line in the top view is the 180° line. Drag the camera across it',demoThirds:'The subject sits on a rule-of-thirds intersection',rule180:'180° rule',
+});
+I18N.ko.steps.splice(1,0,['촬영 구도 고르기','오버더숄더·리버스·POV·마주보는 투샷·인서트·설정샷을 고르면 두 사람의 배치와 카메라가 자동으로 잡혀요. 탑뷰의 주황 점선은 넘으면 안 되는 180° 라인이에요.']);
+I18N.ko.steps.splice(3,0,['용어가 어려우면','패널 아래 "지금 고른 기법"에 뜻과 쓰임새가 나와요. [용어 사전]에선 편집·조명 용어까지 찾아보고 [보기]로 시뮬레이터에서 바로 확인할 수 있어요.']);
+I18N.ko.steps.splice(I18N.ko.steps.length-1,0,['콘티 만들기','[컷으로 추가]로 컷을 모으거나 장면 레시피(대화·인물 등장·웨딩 등)를 불러와 따라 해보세요. 컷을 누르면 그 구도로 돌아가고, 전체 프롬프트 복사·콘티 이미지 저장도 돼요.']);
+I18N.en.steps.splice(1,0,['Pick a shot type','Choose over-the-shoulder, reverse, POV, facing two-shot, insert or establishing and the two people and the camera are staged for you. The orange dashed line in the top view is the 180° line.']);
+I18N.en.steps.splice(3,0,['Unsure about a term?','"What you picked" under the panel explains each choice. The Glossary also covers editing and lighting terms, and [Show] demonstrates them in the simulator.']);
+I18N.en.steps.splice(I18N.en.steps.length-1,0,['Build a storyboard','Add shots one by one or load a scene recipe (dialogue, hero reveal, wedding…). Click a shot to return to it; copy all prompts or save the board as an image.']);
 let LANG=store.get('cas-lang')||((navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en');
 if(!I18N[LANG])LANG='ko';
 const t=k=>I18N[LANG][k]??I18N.ko[k]??k;
 const L=o=>o[LANG]||o.ko;
 
 /* ================= state ================= */
-const DEF={count:1,cast:'w',ar:'169',grid:false,snap:true,size:4,angle:0,face:0,faceSign:1,move:0,focal:35,roll:0,az:0,psi:0,dist:2,y:1.64,aimY:1.4,sx:0,sy:0,manual:false,customMove:null};
+const DEF={count:1,cast:'w',ar:'169',grid:false,snap:true,shot:'std',tx:0,tz:0,size:4,angle:0,face:0,faceSign:1,move:0,focal:35,roll:0,az:0,psi:0,dist:2,y:1.64,aimY:1.4,sx:0,sy:0,manual:false,customMove:null};
 const S={...DEF};
 const OPT={info:true,top:false,side:false,prompt:false};
 try{Object.assign(OPT,JSON.parse(store.get('cas-opt')||'{}'))}catch(e){}
@@ -437,28 +646,71 @@ let PMOD=store.get('cas-pmod')||'base';
 
 function fovs(f,ar=S.ar){const a=AR[ar];let hw,hh;if(a>1){hw=18;hh=18/a}else if(a<1){hh=18;hw=18*a}else{hw=hh=12}return{v:2*Math.atan(hh/f),h:2*Math.atan(hw/f)}}
 
+const SEP=.55;
+const ks=k=>k==='w'?.97:1;
+function castKinds(st=S){return st.count===1?[st.cast]:st.cast.split('')}
+const staged=(st=S)=>FACE_SHOTS.has(st.shot)&&st.count===2;
+function toW(lx,lz,psi=S.psi){const p=psi*D2R,c=Math.cos(p),s=Math.sin(p);return[lx*c+lz*s,-lx*s+lz*c]}
+function toL(x,z,psi=S.psi){const p=psi*D2R,c=Math.cos(p),s=Math.sin(p);return[x*c-z*s,x*s+z*c]}
+// camera z in the staging's local frame; negative = across the 180° line
+function crossedOf(st){
+  if(!staged(st))return false;
+  const a=st.az*D2R,x=st.tx+Math.sin(a)*st.dist,z=st.tz+Math.cos(a)*st.dist;
+  return toL(x,z,st.psi)[1]<-.15;
+}
+function frameFor(i){
+  const sz=SIZES[i],sh=S.shot,k=castKinds(),avg=k.reduce((a,b)=>a+ks(b),0)/k.length;
+  if(sh==='ins')return{cy:.86*avg,h:.3,w:S.count===2?.6:.32};
+  if(staged()){
+    if(sh==='two')return{cy:sz.cy*avg,h:sz.h,w:sz.w2*1.2};
+    return{cy:sz.cy*ks(k[sh==='rots'?0:1]),h:sz.h,w:sz.w1};
+  }
+  return{cy:sz.cy*avg,h:sz.h,w:S.count===2?sz.w2:sz.w1};
+}
+function needD(fr,f){const{v,h}=fovs(f);return Math.max((fr.h/2)/Math.tan(v/2),(fr.w/2)/Math.tan(h/2))}
 function presetCam(i,j,f){
-  const sz=SIZES[i],an=ANGLES[j],{v,h}=fovs(f);
-  let D=(sz.h/2)/Math.tan(v/2);
-  D=Math.max(D,((S.count===2?sz.w2:sz.w1)/2)/Math.tan(h/2));
-  const aim=sz.cy;let y,dist;
+  const fr=frameFor(i),an=ANGLES[j],D=needD(fr,f),aim=fr.cy;let y,dist;
   if(an.t==='e'){const e=an.v*D2R;y=aim+D*Math.sin(e);dist=D*Math.cos(e);if(y<.06){y=.06;dist=Math.max(dist,(aim-.06)/Math.tan(-e))}}
   else{y=an.v;const dy=y-aim;dist=Math.sqrt(Math.max(D*D-dy*dy,(.6*D)**2))}
   return{D,aim,y,dist:Math.max(dist,.03)};
 }
-function applyPreset(){
-  const c=presetCam(S.size,S.angle,S.focal);
-  S.aimY=c.aim;S.y=c.y;S.dist=c.dist;
-  S.psi=S.az-S.faceSign*FACES[S.face].v;
-  S.manual=false;
+function insTarget(){[S.tx,S.tz]=toW(S.count===2?0:.25,.03)}
+// autoF: allow changing the lens so OTS/POV keep the chosen framing
+function applyPreset(autoF=true){
+  S.manual=false;const sh=S.shot;
+  if(!staged()){
+    S.psi=S.az-S.faceSign*FACES[S.face].v;
+    if(sh==='ins')insTarget();else S.tx=S.tz=0;
+    const c=presetCam(S.size,S.angle,S.focal);S.aimY=c.aim;S.y=c.y;S.dist=c.dist;return;
+  }
+  const k=castKinds();
+  if(sh==='two'){
+    S.tx=S.tz=0;S.az=norm180(S.psi);
+    const c=presetCam(S.size,S.angle,S.focal);S.aimY=c.aim;S.y=c.y;S.dist=c.dist;return;
+  }
+  const fr=frameFor(S.size);
+  if(sh==='pov'){
+    const D=2*SEP-.08;
+    if(autoF){const a=AR[S.ar];let hw,hh;if(a>1){hw=18;hh=18/a}else if(a<1){hh=18;hw=18*a}else{hw=hh=12}
+      S.focal=clamp(Math.round(Math.min(hh*2*D/fr.h,hw*2*D/fr.w)),10,300)}
+    [S.tx,S.tz]=toW(SEP,0);S.aimY=fr.cy;S.y=1.668*ks(k[0]);S.dist=D;S.az=norm180(S.psi-90);return;
+  }
+  const rev=sh==='rots',y=OTS_H[S.angle]??1.6,dy=y-fr.cy,minHD=2*SEP+.5;
+  let D=needD(fr,S.focal);
+  if(autoF&&D*D-dy*dy<minHD*minHD){S.focal=clamp(Math.round(S.focal*Math.hypot(minHD,dy)/D),10,300);D=needD(fr,S.focal)}
+  const hd=Math.max(Math.sqrt(Math.max(D*D-dy*dy,0)),minHD),th=18*D2R;
+  [S.tx,S.tz]=toW(rev?-SEP:SEP,0);S.aimY=fr.cy;S.y=y;S.dist=hd;
+  S.az=norm180(Math.atan2(rev?Math.cos(th):-Math.cos(th),Math.sin(th))*R2D+S.psi);
+}
+function classifySize(){
+  const D3=Math.hypot(S.dist,S.y-S.aimY);let bi=0,bc=1e9;
+  SIZES.forEach((_,i)=>{const k=Math.abs(Math.log(D3/needD(frameFor(i),S.focal)));if(k<bc){bc=k;bi=i}});
+  S.size=bi;
 }
 function classify(){
-  const D3=Math.hypot(S.dist,S.y-S.aimY);
-  let bi=0,bc=1e9;
-  SIZES.forEach((_,i)=>{const c=presetCam(i,0,S.focal);const k=Math.abs(Math.log(D3/c.D));if(k<bc){bc=k;bi=i}});
-  S.size=bi;
+  classifySize();const bi=S.size;
   const el=Math.atan2(S.y-S.aimY,S.dist)*R2D;
-  let bj=0;bc=1e9;
+  let bj=0,bc=1e9;
   ANGLES.forEach((an,j)=>{if(j===DUTCH)return;const c=presetCam(bi,j,S.focal);const ej=Math.atan2(c.y-c.aim,c.dist)*R2D;
     const k=Math.abs(el-ej)/20+Math.abs(Math.log((S.y+.3)/(c.y+.3)))*1.5;if(k<bc){bc=k;bj=j}});
   if(bj===0&&Math.abs(S.roll)>=8)bj=DUTCH;
@@ -466,6 +718,7 @@ function classify(){
   classifyFace();
 }
 function classifyFace(){
+  if(staged())return;
   const rel=norm180(S.az-S.psi);
   if(Math.abs(rel)>2&&Math.abs(rel)<178)S.faceSign=rel<0?-1:1;
   let bf=0,bc=1e9;FACES.forEach((fc,k)=>{const d=Math.abs(Math.abs(rel)-fc.v);if(d<bc){bc=d;bf=k}});S.face=bf;
@@ -478,20 +731,35 @@ function lensPr(f){
   const d=f<20?'ultra-wide lens, exaggerated perspective':f<30?'wide-angle lens':f<45?'lens':f<70?'standard lens, natural perspective':f<110?'portrait lens, compressed background':'telephoto lens, strongly compressed background';
   return `shot on a ${f}mm ${d}`;
 }
+const NM={m:{ko:'남자',en:'the man'},w:{ko:'여자',en:'the woman'}};
+function names(lang,st=S){
+  const k=castKinds(st);if(k.length<2)return[];
+  if(k[0]!==k[1])return k.map(x=>NM[x][lang==='en'?'en':'ko']);
+  const n=NM[k[0]];return lang==='en'?[n.en.replace('the ','the first '),n.en.replace('the ','the second ')]:[n.ko+'1',n.ko+'2'];
+}
 function parts(){
-  const sz=SIZES[S.size],an=ANGLES[S.angle],fc=FACES[S.face],mv=MOVES[S.move];
+  const sz=SIZES[S.size],an=ANGLES[S.angle],fc=FACES[S.face],mv=MOVES[S.move],sh=S.shot,st=staged();
   const rel=norm180(S.az-S.psi);
-  let face=fc.pr;
+  let who=castObj().pr,size=sz.pr,angle=an.pr,face=fc.pr;
   if(fc.v>0&&fc.v<180)face+=`, turned toward frame ${rel>0?'left':'right'}`;
+  if(sh==='est')size='establishing shot introducing the location, '+size;
+  if(sh==='ins'){who=who.replace(', two-shot','');size=S.count===2?'insert shot, close-up detail of their hands':'insert shot, close-up detail of the hands';face=''}
+  if(st){
+    const [a,b]=names('en');who=who.replace(', two-shot','');
+    if(sh==='two'){who+=' facing each other';face='both seen in side profile, two-shot'}
+    else if(sh==='ots')face=`over-the-shoulder shot from behind ${a}, focusing on ${b}'s face`;
+    else if(sh==='rots')face=`reverse over-the-shoulder shot from behind ${b}, focusing on ${a}'s face`;
+    else if(sh==='pov'){face=`point-of-view shot through ${a}'s eyes looking at ${b}`;angle=''}
+  }
   const f=Math.round(S.focal),ex=[];
   if(S.roll&&!(S.angle===DUTCH&&Math.abs(S.roll)===18))ex.push(`camera rolled ${Math.abs(S.roll)}° ${S.roll>0?'clockwise':'counter-clockwise'}`);
   if(Math.abs(S.sx)>.18)ex.push(`subject placed on the ${S.sx<0?'left':'right'} third of the frame`);
   if(S.sy>.22)ex.push('subject placed high in the frame');else if(S.sy<-.22)ex.push('subject placed low in the frame, generous headroom');
-  return{who:castObj().pr,size:sz.pr,angle:an.pr,face,ex,lens:lensPr(f),move:S.customMove||mv.pr};
+  return{who,size,angle,face,ex,lens:lensPr(f),move:S.customMove||mv.pr};
 }
 function promptText(model=PMOD){
   const p=parts(),arS=AR_TXT[S.ar];
-  const shot=[p.size,p.angle,p.face,...p.ex].join(', ');
+  const shot=[p.size,p.angle,p.face,...p.ex].filter(Boolean).join(', ');
   switch(model){
     case 'higgs':return `${cap1(p.who)}. ${cap1(shot)}. ${cap1(p.lens)}. Camera: ${p.move||'locked off, no camera movement'}. Photorealistic, cinematic lighting.`;
     case 'kling':return `Subject: ${p.who}. Framing: ${shot}. Lens: ${p.lens}. Camera movement: ${p.move||'static tripod shot'}. Style: cinematic realism, high detail, soft film grain.`;
@@ -502,8 +770,18 @@ function promptText(model=PMOD){
     default:return [p.who,shot,p.lens,p.move].filter(Boolean).join(', ');
   }
 }
+const shotName=o=>L(o).replace(/\s*\(.*\)$/,'');
 function labelText(){
-  const a=[L(castObj()),L(SIZES[S.size]),L(ANGLES[S.angle]),L(FACES[S.face]),Math.round(S.focal)+'mm'];
+  const sh=S.shot,so=SHOTS.find(o=>o.id===sh)||SHOTS[0],st=staged(),a=[L(castObj())];
+  if(sh!=='std'){
+    let n=shotName(so);
+    if(st&&sh!=='two'){const nm=names(LANG).map(x=>cap1(x.replace(/^the /,'')));n+=` (${sh==='rots'?nm[1]+'→'+nm[0]:nm[0]+'→'+nm[1]})`}
+    a.push(n);
+  }
+  if(sh!=='ins')a.push(L(SIZES[S.size]));
+  if(sh!=='pov')a.push(L(ANGLES[S.angle]));
+  if(!st)a.push(L(FACES[S.face]));
+  a.push(Math.round(S.focal)+'mm');
   if(S.customMove)a.push(t('recorded'));else if(S.move)a.push(L(MOVES[S.move]));
   if(S.roll&&S.angle!==DUTCH)a.push(`${t('tilt')} ${Math.abs(S.roll)}°`);
   return a.join(' · ');
@@ -575,10 +853,18 @@ function makePerson(kind,idx){
   return g;
 }
 const subj=new THREE.Group();scene.add(subj);
+let castKey='';
 function buildCast(){
-  subj.clear();
-  const kinds=S.count===1?[S.cast]:S.cast.split('');
-  kinds.forEach((k,i)=>{const p=makePerson(k,i);p.position.x=kinds.length===2?(i?.38:-.38):0;subj.add(p)});
+  const kinds=castKinds(),st=staged(),key=kinds.join('')+(st?'F':'S');
+  if(key!==castKey){
+    castKey=key;
+    subj.children.slice().forEach(c=>{subj.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose()})});
+    kinds.forEach((k,i)=>{const p=makePerson(k,i);
+      if(st){p.position.x=i?SEP:-SEP;p.rotation.y=(i?-1:1)*Math.PI/2}else p.position.x=kinds.length===2?(i?.38:-.38):0;
+      subj.add(p)});
+  }
+  subj.children.forEach((p,i)=>{p.visible=!(S.shot==='pov'&&st&&i===0)});
+  subj.rotation.y=S.psi*D2R;
 }
 
 /* ================= camera pose ================= */
@@ -608,7 +894,7 @@ function pose(tm){
     }
   }
   const a=az*D2R,hd=dist*kD;
-  const pos=V(Math.sin(a)*hd,y,Math.cos(a)*hd),tgt=V(0,S.aimY,0);
+  const pos=V(S.tx+Math.sin(a)*hd,y,S.tz+Math.cos(a)*hd),tgt=V(S.tx,S.aimY,S.tz);
   const fwdH=V(-Math.sin(a),0,-Math.cos(a)),rightH=V(Math.cos(a),0,-Math.sin(a));
   const sh=Math.max(.5,pos.distanceTo(tgt)*.45);
   pos.addScaledVector(rightH,trX*sh);tgt.addScaledVector(rightH,trX*sh);
@@ -638,7 +924,7 @@ function theme(){
 }
 const LG5=Math.log10(151),TR=130,TC=[200,152];
 const tR=d=>TR*Math.log10(1+5*d)/LG5, tRinv=r=>(Math.pow(10,r/TR*LG5)-1)/5;
-function tp(x,z){const d=Math.hypot(x,z);if(d<1e-6)return[TC[0],TC[1]];const r=tR(d);return[TC[0]+x/d*r,TC[1]+z/d*r]}
+function tp(x,z){x-=S.tx;z-=S.tz;const d=Math.hypot(x,z);if(d<1e-6)return[TC[0],TC[1]];const r=tR(d);return[TC[0]+x/d*r,TC[1]+z/d*r]}
 const SG=[345,262],sH=s=>SG[0]-52*Math.sign(s)*Math.sqrt(Math.abs(s)),sV=h=>SG[1]-60*Math.sign(h)*Math.sqrt(Math.abs(h));
 const HT={top:{},side:{}};
 const f1=n=>(Math.round(n*10)/10).toFixed(1);
@@ -652,47 +938,56 @@ function topSVG(P,C){
   let o=`<rect width="400" height="300" fill="${C.bg}"/>`;
   for(const d of[1,3,10,30]){const r=tR(d);o+=`<circle cx="${TC[0]}" cy="${TC[1]}" r="${r.toFixed(1)}" fill="none" stroke="${C.ring}"/><text x="${TC[0]}" y="${(TC[1]-r-3).toFixed(1)}" fill="${C.txt}" font-size="10" text-anchor="middle" font-family="sans-serif">${d}m</text>`}
   o+=`<text x="12" y="290" fill="${C.txt}" font-size="11" font-family="sans-serif">${esc(t('front'))}</text>`;
+  // 180° line (through both people)
+  if(staged()){
+    const [dx,dz]=toW(1,0),e1=tp(S.tx+dx*60,S.tz+dz*60),e2=tp(S.tx-dx*60,S.tz-dz*60);
+    o+=`<line x1="${e1[0].toFixed(1)}" y1="${e1[1].toFixed(1)}" x2="${e2[0].toFixed(1)}" y2="${e2[1].toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>`;
+    const [lx,lz]=toW(0,0),lp=tp(lx+dx*4,lz+dz*4),lp2=tp(lx-dx*4,lz-dz*4),L2=lp[1]>lp2[1]?lp:lp2;
+    o+=`<text x="${L2[0].toFixed(1)}" y="${(L2[1]+14).toFixed(1)}" fill="#d97706" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">${esc(t('line180'))}</text>`;
+  }
   // FOV wedge
-  const dh=Math.hypot(P.dir.x,P.dir.z),cs=tp(P.pos.x,P.pos.z);
+  const dh=Math.hypot(P.dir.x,P.dir.z),cs=tp(P.pos.x,P.pos.z),rx=P.pos.x-S.tx,rz=P.pos.z-S.tz;
   if(dh>.15){
-    const bx=P.dir.x/dh,bz=P.dir.z/dh,Lw=Math.max(1.6,Math.hypot(P.pos.x,P.pos.z)*1.5+1);
+    const bx=P.dir.x/dh,bz=P.dir.z/dh,Lw=Math.max(1.6,Math.hypot(rx,rz)*1.5+1);
     for(const sgn of[-1,1]){const an=sgn*P.h/2,c=Math.cos(an),s=Math.sin(an);const ex=bx*c-bz*s,ez=bx*s+bz*c;const e=tp(P.pos.x+ex*Lw,P.pos.z+ez*Lw);
       o+=`<line x1="${cs[0].toFixed(1)}" y1="${cs[1].toFixed(1)}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="${C.fov}" stroke-width="1.2" stroke-dasharray="4 4"/>`}
   }
-  // subjects
-  const ps=S.psi*D2R,fx=Math.sin(ps),fz=Math.cos(ps);
+  // people
   subj.children.forEach((p,i)=>{
-    const px=p.position.x*Math.cos(ps),pz=-p.position.x*Math.sin(ps),[sx,sy]=tp(px,pz),deg=-S.psi;
-    const col=i?C.p2:C.p1;
-    o+=`<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${deg.toFixed(1)})"><ellipse rx="11" ry="5.5" fill="${col}" opacity=".9"/><circle r="5" fill="${C.bg}" stroke="${col}" stroke-width="2"/><circle cy="9" r="2" fill="${col}"/></g>`;
+    const [wx,wz]=toW(p.position.x,p.position.z),[sx,sy]=tp(wx,wz),deg=-(S.psi+p.rotation.y*R2D);
+    const col=i?C.p2:C.p1,op=p.visible?1:.3;
+    o+=`<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${deg.toFixed(1)})" opacity="${op}"><ellipse rx="11" ry="5.5" fill="${col}" opacity=".9"/><circle r="5" fill="${C.bg}" stroke="${col}" stroke-width="2"/><circle cy="9" r="2" fill="${col}"/></g>`;
   });
-  const fh=[TC[0]+fx*36,TC[1]+fz*36];
-  o+=`<line x1="${TC[0]}" y1="${TC[1]}" x2="${fh[0].toFixed(1)}" y2="${fh[1].toFixed(1)}" stroke="${C.acc}" stroke-width="1.5" opacity=".6"/><circle cx="${fh[0].toFixed(1)}" cy="${fh[1].toFixed(1)}" r="5.5" fill="${C.acc}"/>`;
+  const ps=S.psi*D2R,g=tp(...toW(0,0)),fh=[g[0]+Math.sin(ps)*36,g[1]+Math.cos(ps)*36];
+  o+=`<line x1="${g[0].toFixed(1)}" y1="${g[1].toFixed(1)}" x2="${fh[0].toFixed(1)}" y2="${fh[1].toFixed(1)}" stroke="${C.acc}" stroke-width="1.5" opacity=".6"/><circle cx="${fh[0].toFixed(1)}" cy="${fh[1].toFixed(1)}" r="5.5" fill="${C.acc}"/>`;
   const at=tp(P.tgt.x,P.tgt.z);o+=aimMark(at[0],at[1],C);
-  const deg=dh>.15?Math.atan2(P.dir.z,P.dir.x)*R2D:Math.atan2(-P.pos.z,-P.pos.x)*R2D;
+  const deg=dh>.15?Math.atan2(P.dir.z,P.dir.x)*R2D:Math.atan2(-rz,-rx)*R2D;
   o+=camIcon(cs[0],cs[1],deg,C);
-  HT.top={cam:cs,face:fh};
+  HT.top={cam:cs,face:fh,g};
   return o;
 }
 function sideSVG(P,C){
   let o=`<rect width="400" height="300" fill="${C.bg}"/>`;
   for(const hh of[.5,1,2,5,10]){const y=sV(hh);o+=`<line x1="40" x2="390" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.ring}"/><text x="10" y="${(y+3.5).toFixed(1)}" fill="${C.txt}" font-size="10" font-family="sans-serif">${hh}m</text>`}
   o+=`<line x1="10" x2="390" y1="${SG[1]}" y2="${SG[1]}" stroke="${C.ink}" stroke-width="2"/>`;
-  // subject silhouette
-  const hy=sV(1.665),hr=Math.max(5,(sV(1.54)-sV(1.79))/2);
-  o+=`<rect x="${SG[0]-6}" y="${sV(1.47).toFixed(1)}" width="12" height="${(SG[1]-sV(1.47)).toFixed(1)}" rx="5" fill="${C.p1}"/><circle cx="${SG[0]}" cy="${hy.toFixed(1)}" r="${hr.toFixed(1)}" fill="${C.p1}"/>`;
+  let ux=P.pos.x-S.tx,uz=P.pos.z-S.tz;const hd=Math.hypot(ux,uz);if(hd<.01){ux=Math.sin(S.az*D2R);uz=Math.cos(S.az*D2R)}else{ux/=hd;uz/=hd}
+  const proj=(x,z)=>(x-S.tx)*ux+(z-S.tz)*uz;
+  // people silhouettes, far ones first
+  subj.children.map((p,i)=>{const [wx,wz]=toW(p.position.x,p.position.z);return{s:proj(wx,wz),k:p.scale.y,i,vis:p.visible}})
+    .filter(q=>q.vis).sort((a,b)=>a.s-b.s).forEach(q=>{
+      const x=sH(q.s),col=q.i?C.p2:C.p1,hy=sV(1.665*q.k),hr=Math.max(5,(sV(1.54*q.k)-sV(1.79*q.k))/2),bt=sV(1.47*q.k);
+      o+=`<rect x="${(x-6).toFixed(1)}" y="${bt.toFixed(1)}" width="12" height="${(SG[1]-bt).toFixed(1)}" rx="5" fill="${col}"/><circle cx="${x.toFixed(1)}" cy="${hy.toFixed(1)}" r="${hr.toFixed(1)}" fill="${col}"/>`;
+    });
   o+=`<text x="${SG[0]}" y="${SG[1]+16}" fill="${C.txt}" font-size="10" text-anchor="middle" font-family="sans-serif">${esc(t('subject'))}</text>`;
-  // camera
-  let ux=P.pos.x,uz=P.pos.z;const hd=Math.hypot(ux,uz);if(hd<.01){ux=Math.sin(S.az*D2R);uz=Math.cos(S.az*D2R)}else{ux/=hd;uz/=hd}
-  const sc=P.pos.x*ux+P.pos.z*uz,cx=sH(sc),cy=sV(P.pos.y);
-  const st=P.tgt.x*ux+P.tgt.z*uz,ax=sH(st),ay=sV(P.tgt.y);
+  const sc=proj(P.pos.x,P.pos.z),cx=sH(sc),cy=sV(P.pos.y);
+  const st=proj(P.tgt.x,P.tgt.z),ax=sH(st),ay=sV(P.tgt.y);
   const toward=-(P.dir.x*ux+P.dir.z*uz),a0=Math.atan2(P.dir.y,toward),Lw=Math.max(1.5,P.pos.distanceTo(P.tgt)*1.6+1);
   for(const sg of[-1,1]){const a=a0+sg*P.v/2;const es=sc-Math.cos(a)*Lw,eh=P.pos.y+Math.sin(a)*Lw;
     o+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${sH(es).toFixed(1)}" y2="${sV(eh).toFixed(1)}" stroke="${C.fov}" stroke-width="1.2" stroke-dasharray="4 4"/>`}
   o+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${C.acc}" stroke-width="1.5" opacity=".55"/>`;
   o+=aimMark(ax,ay,C);
   const pe=P.pos.clone().addScaledVector(P.dir,Math.max(.3,P.pos.distanceTo(P.tgt)*.5));
-  const ex=sH(pe.x*ux+pe.z*uz),ey=sV(pe.y);
+  const ex=sH(proj(pe.x,pe.z)),ey=sV(pe.y);
   o+=camIcon(cx,cy,Math.atan2(ey-cy,ex-cx)*R2D,C);
   HT.side={cam:[cx,cy],aim:[ax,ay],ux,uz};
   return o;
@@ -704,8 +999,10 @@ function drawMaps(P){const C=theme();topEl.innerHTML=topSVG(P,C);sideEl.innerHTM
 const segSet=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));
 let dirty=true;
 function sync(){
+  buildCast();
   segSet($('#cntSeg'),S.count);segSet($('#arSeg'),S.ar);
   $('#castSel').value=S.cast;
+  $('#shotSel').value=S.shot;$('#faceSel').disabled=staged();
   $('#sizeSel').value=S.size;$('#angleSel').value=S.angle;$('#faceSel').value=S.face;$('#moveSel').value=S.move;
   $('#flr').value=Math.log(S.focal);$('#flv').textContent=Math.round(S.focal)+'mm';
   $('#tlr').value=S.roll;$('#tlv').textContent=S.roll+'°';
@@ -716,10 +1013,27 @@ function sync(){
   $('#vlabel').textContent=labelText();$('#vlabel').style.display=OPT.info?'':'none';
   const mvOn=!!(S.move&&!S.customMove);const ch=$('#vchip');ch.classList.toggle('on',mvOn);ch.querySelector('span').textContent=mvOn?L(MOVES[S.move]):'';
   $('#prompt').textContent=promptText();
+  $('#vwarn').classList.toggle('on',crossedOf(S));
+  renderLearn();
   $('#pmod').value=PMOD;
   dirty=true;
 }
+let learnKey='';
+function renderLearn(){
+  const sh=SHOTS.find(o=>o.id===S.shot)||SHOTS[0],it=[];
+  if(S.shot!=='std')it.push([shotName(sh),sh.d]);
+  if(S.shot!=='ins')it.push([L(SIZES[S.size])+' · '+SIZES[S.size].ab,SIZES[S.size].d]);
+  if(S.shot!=='pov')it.push([L(ANGLES[S.angle]),ANGLES[S.angle].d]);
+  if(!staged())it.push([L(FACES[S.face]),FACES[S.face].d]);
+  if(S.move&&!S.customMove)it.push([L(MOVES[S.move]),MOVES[S.move].d]);
+  const li=lensInfo(S.focal),ln=L(li).replace(/^\d+mm\s*/,'');it.push([Math.round(S.focal)+'mm'+(ln?' · '+ln:''),li.d]);
+  if(crossedOf(S))it.push(['⚠ '+t('rule180'),GLOSS.find(g=>g.demo==='line').d]);
+  const html=it.map(([a,d])=>`<div><dt>${esc(a)}</dt><dd>${esc(L(d))}</dd></div>`).join('');
+  if(html!==learnKey){learnKey=html;$('#learnList').innerHTML=html}
+}
 function fillSelects(){
+  $('#shotSel').innerHTML=SHOTS.map(o=>`<option value="${o.id}">${esc(L(o))}${o.n===2?(LANG==='ko'?' · 2인':' · 2P'):''}</option>`).join('');
+  $('#recSel').innerHTML=`<option value="">${esc(t('recPick'))}</option>`+RECIPES.map((r,i)=>`<option value="${i}">${esc(L(r))} · ${r.cuts.length}${esc(t('cutsUnit'))}</option>`).join('');
   $('#castSel').innerHTML=CASTS[S.count].map(c=>`<option value="${c.k}">${esc(L(c))}</option>`).join('');
   $('#sizeSel').innerHTML=SIZES.map((o,i)=>`<option value="${i}">${esc(L(o))} · ${o.ab}</option>`).join('');
   $('#angleSel').innerHTML=ANGLES.map((o,i)=>`<option value="${i}">${esc(L(o))}</option>`).join('');
@@ -733,29 +1047,32 @@ function applyLang(){
   document.title=t('title');
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-title]').forEach(e=>{e.title=t(e.dataset.i18nTitle);if(e.tagName==='BUTTON'&&!e.textContent.trim())e.setAttribute('aria-label',e.title)});
   $('#howList').innerHTML=t('steps').map(([b,s])=>`<li><div><b>${esc(b)}</b>${esc(s)}</div></li>`).join('');
   $('#recBtn span').textContent=rec?t('recStop'):t('rec');
   fillSelects();sync();
+  if(typeof renderSB==='function'){renderSB();if(!$('#glossModal').hidden)renderGloss()}
 }
 let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 
 /* ================= events ================= */
-$('#cntSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;if(n===S.count)return;S.count=n;S.cast=CASTS[n][0].k;buildCast();fillSelects();applyPreset();sync()});
-$('#castSel').addEventListener('change',e=>{S.cast=e.target.value;buildCast();sync()});
+$('#cntSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;if(n===S.count)return;S.count=n;S.cast=CASTS[n][0].k;if(n===1&&FACE_SHOTS.has(S.shot)){S.shot='std';S.az=0;S.sx=0}fillSelects();applyPreset();sync()});
+$('#castSel').addEventListener('change',e=>{S.cast=e.target.value;if(!S.manual)applyPreset(false);sync()});
+$('#shotSel').addEventListener('change',e=>setShot(e.target.value));
 $('#arSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ar=b.dataset.v;if(!S.manual)applyPreset();else classify();sync()});
 $('#gridChk').addEventListener('change',e=>{S.grid=e.target.checked;sync()});
 $('#snapChk').addEventListener('change',e=>{S.snap=e.target.checked;sync()});
-$('#reset').addEventListener('click',()=>{const keep={ar:S.ar};Object.assign(S,DEF,keep);buildCast();fillSelects();applyPreset();sync();moveT0=performance.now()});
-$('#sizeSel').addEventListener('change',e=>{S.size=+e.target.value;applyPreset();sync()});
+$('#reset').addEventListener('click',()=>{const keep={ar:S.ar};Object.assign(S,DEF,keep);fillSelects();applyPreset();sync();moveT0=performance.now()});
+$('#sizeSel').addEventListener('change',e=>{S.size=+e.target.value;if(S.shot==='ins')S.shot='std';applyPreset();sync()});
 $('#angleSel').addEventListener('change',e=>{const prev=S.angle;S.angle=+e.target.value;
   if(S.angle===DUTCH&&Math.abs(S.roll)<8)S.roll=18;else if(prev===DUTCH&&S.angle!==DUTCH)S.roll=0;applyPreset();sync()});
-$('#faceSel').addEventListener('change',e=>{S.face=+e.target.value;S.psi=S.az-S.faceSign*FACES[S.face].v;sync()});
+$('#faceSel').addEventListener('change',e=>{S.face=+e.target.value;S.psi=S.az-S.faceSign*FACES[S.face].v;if(S.shot==='ins')insTarget();sync()});
 $('#moveSel').addEventListener('change',e=>{S.move=+e.target.value;S.customMove=null;moveT0=performance.now();sync()});
 function setFocal(nf){
   nf=clamp(Math.round(nf),10,300);if(nf===Math.round(S.focal)&&nf===S.focal)return;
   const k=nf/S.focal;S.focal=nf;
-  if(!S.manual)applyPreset();else{S.dist*=k;S.y=Math.max(.03,S.aimY+(S.y-S.aimY)*k);classify()}
+  if(!S.manual){applyPreset(false);if(staged()&&S.shot!=='two')classifySize()}else{S.dist*=k;S.y=Math.max(.03,S.aimY+(S.y-S.aimY)*k);classify()}
   sync();
 }
 $('#flr').addEventListener('input',e=>setFocal(Math.exp(+e.target.value)));
@@ -771,7 +1088,7 @@ $('#thm').addEventListener('click',()=>{const dark=getComputedStyle(document.doc
 $('#howOpen').addEventListener('click',()=>{$('#howModal').hidden=false});
 $('#howClose').addEventListener('click',()=>{$('#howModal').hidden=true});
 $('#howModal').addEventListener('click',e=>{if(e.target.id==='howModal')e.currentTarget.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#howModal').hidden=true;closePop()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#howModal').hidden=true;$('#glossModal').hidden=true;closePop()}});
 // save options popover
 const pop=$('#optPop'),optBtn=$('#optBtn');
 function closePop(){pop.hidden=true;optBtn.setAttribute('aria-expanded','false')}
@@ -805,8 +1122,11 @@ topEl.addEventListener('pointermove',e=>{if(!mdrag||mdrag.el!=='top')return;cons
     S.az=az;S.dist=clamp(tRinv(Math.hypot(dx,dy)),.05,80);
     setManual();
   }else{
-    let psi=ang;if(S.snap){const rel=norm180(S.az-psi),s=Math.round(rel/45)*45;if(Math.abs(rel-s)<6)psi=S.az-s}
-    S.psi=psi;classifyFace();
+    const g=HT.top.g||TC;let psi=Math.atan2(p[0]-g[0],p[1]-g[1])*R2D;
+    if(S.snap){const rel=norm180(S.az-psi),s=Math.round(rel/45)*45;if(Math.abs(rel-s)<6)psi=S.az-s}
+    S.psi=psi;
+    if(staged()){if(!S.manual)applyPreset(false)}
+    else{classifyFace();if(S.shot==='ins')insTarget()}
   }
   sync()});
 sideEl.addEventListener('pointerdown',e=>{const p=svgPt(sideEl,e);let m=null;
@@ -906,6 +1226,143 @@ function startRec(){
 }
 $('#recBtn').addEventListener('click',()=>{if(rec){if(rec.mr.state!=='inactive')rec.mr.stop()}else startRec()});
 
+/* ================= shot types / cuts ================= */
+function setShot(id){
+  const so=SHOTS.find(o=>o.id===id)||SHOTS[0],was=staged();
+  if(so.n===2&&S.count!==2){S.count=2;S.cast='mw';fillSelects()}
+  S.shot=so.id;
+  if(staged()&&!was)S.psi=0;
+  if(!staged()&&was){S.az=0;S.face=0;S.faceSign=1}
+  S.sx=S.sy=0;S.customMove=null;
+  if(so.def.angle!=null)S.roll=so.def.angle===DUTCH?18:0;
+  Object.assign(S,so.def);
+  applyPreset(true);moveT0=performance.now();sync();
+}
+function applyCut(c){
+  const n=c.count||1;
+  if(n!==S.count){S.count=n;S.cast=CASTS[n][0].k}
+  Object.assign(S,{shot:'std',size:4,angle:0,face:0,faceSign:1,move:0,focal:35,roll:0,az:0,psi:0,sx:0,sy:0,tx:0,tz:0,customMove:null});
+  const so=SHOTS.find(o=>o.id===(c.shot||'std'))||SHOTS[0];Object.assign(S,so.def);S.shot=so.id;
+  for(const k of['size','angle','face','focal','sx','sy','roll'])if(c[k]!=null)S[k]=c[k];
+  if(c.move!=null)S.move=typeof c.move==='string'?Math.max(0,MOVES.findIndex(m=>m.id===c.move)):c.move;
+  if(S.angle===DUTCH&&!S.roll)S.roll=18;
+  fillSelects();applyPreset(true);moveT0=performance.now();sync();
+}
+
+/* ================= glossary ================= */
+const GCATS=['all','size','angle','face','shot','move','lens','comp','edit','light'];
+const GL=[
+ ...SIZES.map((o,i)=>({cat:'size',ko:o.ko,en:o.en,ab:o.ab,d:o.d,demo:{size:i}})),
+ ...ANGLES.map((o,i)=>({cat:'angle',ko:o.ko,en:o.en,d:o.d,demo:{angle:i}})),
+ ...FACES.map((o,i)=>({cat:'face',ko:o.ko,en:o.en,d:o.d,demo:{face:i}})),
+ ...SHOTS.slice(1).map(o=>({cat:'shot',ko:o.ko,en:o.en,d:o.d,demo:{shot:o.id,count:o.n||1}})),
+ ...MOVES.map((o,i)=>({cat:'move',ko:o.ko,en:o.en,d:o.d,demo:{move:i,size:o.id==='drone'||o.id==='crane'?2:4}})),
+ ...LENS_D.map(o=>({cat:'lens',ko:o.ko,en:o.en,d:o.d,demo:{focal:o.f,size:5}})),
+ ...GLOSS,
+];
+let gCat='all';
+function renderGloss(){
+  const q=$('#gq').value.trim().toLowerCase();
+  $('#gcats').innerHTML=GCATS.map(c=>`<button type="button" data-c="${c}" class="${c===gCat?'on':''}">${esc(t('c_'+c))}</button>`).join('');
+  const it=GL.map((o,i)=>[o,i]).filter(([o])=>(gCat==='all'||o.cat===gCat)&&(!q||[o.ko,o.en,o.ab||'',o.d.ko,o.d.en].join(' ').toLowerCase().includes(q)));
+  $('#glist').innerHTML=it.length?it.map(([o,i])=>`<div class="gi"><div class="gh"><b>${esc(LANG==='ko'?o.ko:o.en)}</b><small>${esc(LANG==='ko'?o.en:'')}${o.ab?' · '+o.ab:''}</small><span class="gt">${esc(t('c_'+o.cat))}</span>${o.demo?`<button class="ib sm" type="button" data-g="${i}">▶ ${esc(t('demo'))}</button>`:''}</div><p>${esc(L(o.d))}</p></div>`).join('')
+    :`<p class="gnone">${esc(t('noResult'))}</p>`;
+}
+function openGloss(){$('#glossModal').hidden=false;renderGloss();if(matchMedia('(hover:hover)').matches)$('#gq').focus()}
+function runDemo(d){
+  if(d==='thirds'){applyCut({size:4,sx:-1/3});S.grid=true;sync();toast(t('demoThirds'))}
+  else if(d==='center'){applyCut({size:4});S.grid=true;sync()}
+  else if(d==='line'){applyCut({count:2,shot:'two'});toast(t('demoLine'))}
+  else if(d==='recipe0'){if(loadRecipe(0))$('#sb').scrollIntoView({behavior:'smooth',block:'start'});return}
+  else applyCut(d);
+  $('.pcard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#glossOpen').addEventListener('click',openGloss);
+$('#glossOpen2').addEventListener('click',openGloss);
+$('#glossClose').addEventListener('click',()=>{$('#glossModal').hidden=true});
+$('#glossModal').addEventListener('click',e=>{if(e.target.id==='glossModal')e.currentTarget.hidden=true});
+$('#gq').addEventListener('input',renderGloss);
+$('#gcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gCat=b.dataset.c;renderGloss()});
+$('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;$('#glossModal').hidden=true;runDemo(GL[+b.dataset.g].demo)});
+
+/* ================= storyboard ================= */
+const SKEYS=['count','cast','ar','shot','size','angle','face','faceSign','move','focal','roll','az','psi','dist','y','aimY','tx','tz','sx','sy','manual','customMove'];
+const snapState=()=>Object.fromEntries(SKEYS.map(k=>[k,S[k]]));
+function withState(st,fn){const keep=snapState();Object.assign(S,st);try{return fn()}finally{Object.assign(S,keep)}}
+let SB=[],sbCur=-1;
+try{const v=JSON.parse(store.get('cas-sb')||'[]');if(Array.isArray(v))SB=v.filter(c=>c&&typeof c.thumb==='string'&&c.thumb.startsWith('data:image/'))}catch(e){}
+function saveSB(){try{localStorage.setItem('cas-sb',JSON.stringify(SB))}catch(e){toast(t('sbFull'))}}
+function renderThumb(){
+  const a=AR[S.ar],W=a>=1?400:Math.round(400*a),H=a>=1?Math.round(400/a):400;
+  buildCast();const P=pose(null);
+  const pr=renderer.getPixelRatio(),sz=renderer.getSize(new THREE.Vector2());
+  renderer.setPixelRatio(1);renderer.setSize(W,H,false);applyCam(P,W/H);renderer.render(scene,camera);
+  const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(renderer.domElement,0,0,W,H);
+  renderer.setPixelRatio(pr);renderer.setSize(sz.x,sz.y,false);dirty=true;
+  return c.toDataURL('image/jpeg',.82);
+}
+const cutState=c=>{const o={...c};delete o.thumb;return o};
+function renderSB(){
+  $('#sbList').innerHTML=SB.map((c,i)=>{const lab=withState(cutState(c),labelText);
+    return `<div class="cut${i===sbCur?' cur':''}" data-i="${i}"><div class="cth"><img src="${esc(c.thumb)}" alt=""><span class="cn">#${i+1}</span>${crossedOf(c)?'<span class="cw">⚠ 180°</span>':''}</div><p>${esc(lab)}</p><div class="cb"><button type="button" data-a="l" title="${esc(t('sbL'))}" aria-label="${esc(t('sbL'))}">◀</button><button type="button" data-a="r" title="${esc(t('sbR'))}" aria-label="${esc(t('sbR'))}">▶</button><button type="button" data-a="x" title="${esc(t('sbX'))}" aria-label="${esc(t('sbX'))}">✕</button></div></div>`}).join('');
+  $('#sbEmpty').hidden=SB.length>0;
+  for(const id of['sbCopy','sbSave','sbClear'])$('#'+id).disabled=!SB.length;
+}
+function loadCut(i){
+  const c=SB[i];if(!c)return;sbCur=i;
+  Object.assign(S,cutState(c));fillSelects();moveT0=performance.now();sync();renderSB();
+}
+function loadRecipe(i){
+  const r=RECIPES[i];if(!r)return false;
+  if(SB.length&&!confirm(t('sbReplace')))return false;
+  SB=r.cuts.map(c=>{applyCut(c);return{...snapState(),thumb:renderThumb()}});
+  saveSB();loadCut(0);
+  $('#recDesc').textContent=L(r.d);$('#recDesc').hidden=false;
+  toast(t('sbLoadedR').replace('{n}',r.cuts.length));
+  return true;
+}
+$('#sbAdd').addEventListener('click',()=>{SB.push({...snapState(),thumb:renderThumb()});sbCur=SB.length-1;saveSB();renderSB();toast(t('sbAdded').replace('{n}',SB.length))});
+$('#recSel').addEventListener('change',e=>{const v=e.target.value;e.target.value='';if(v!=='')loadRecipe(+v)});
+$('#sbList').addEventListener('click',e=>{
+  const card=e.target.closest('.cut');if(!card)return;const i=+card.dataset.i,b=e.target.closest('button');
+  if(!b){loadCut(i);$('.pcard').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const a=b.dataset.a;
+  if(a==='x'){SB.splice(i,1);if(sbCur===i)sbCur=-1;else if(sbCur>i)sbCur--}
+  else{const j=a==='l'?i-1:i+1;if(j<0||j>=SB.length)return;[SB[i],SB[j]]=[SB[j],SB[i]];if(sbCur===i)sbCur=j;else if(sbCur===j)sbCur=i}
+  saveSB();renderSB();
+});
+$('#sbClear').addEventListener('click',()=>{if(!SB.length||!confirm(t('sbClearQ')))return;SB=[];sbCur=-1;saveSB();renderSB();$('#recDesc').hidden=true});
+$('#sbCopy').addEventListener('click',async()=>{
+  const txt=SB.map((c,i)=>withState(cutState(c),()=>`#${i+1} ${labelText()}\n${promptText()}`)).join('\n\n');
+  try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  toast(t('sbCopied').replace('{n}',SB.length));
+});
+async function boardImage(){
+  const cols=Math.min(3,SB.length),W=1800,pad=40,cw=(W-pad*(cols+1))/cols,bh=cw*9/16,tf=24,pf=17,plh=pf*1.5,maxL=6;
+  const imgs=await Promise.all(SB.map(c=>{const im=new Image();im.src=c.thumb;return im.decode().then(()=>im)}));
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  const mono=`500 ${pf}px ui-monospace,Menlo,Consolas,monospace`;x.font=mono;
+  const pls=SB.map(c=>{let l=wrap(x,withState(cutState(c),()=>promptText('base')),cw);if(l.length>maxL){l=l.slice(0,maxL);l[maxL-1]+=' …'}return l});
+  const cellH=bh+16+tf*1.5+maxL*plh+pad,head=120,rows=Math.ceil(SB.length/cols);
+  cv.width=W;cv.height=head+rows*cellH;
+  x.fillStyle='#fff';x.fillRect(0,0,W,cv.height);
+  x.fillStyle='#14161a';x.textBaseline='alphabetic';x.font=`900 44px "Noto Sans KR",sans-serif`;x.fillText(`${t('sbTitle')} · ${SB.length}${t('cutsUnit')}`,pad,74);
+  x.fillStyle='#8b93a0';x.font=`500 20px "Noto Sans KR",sans-serif`;x.fillText(`${t('title')} · ${new Date().toLocaleDateString(LANG)}`,pad,104);
+  SB.forEach((c,i)=>{
+    const cx=pad+(i%cols)*(cw+pad),cy=head+Math.floor(i/cols)*cellH,im=imgs[i];
+    x.fillStyle='#e6e8ec';x.fillRect(cx,cy,cw,bh);
+    const k=Math.min(cw/im.width,bh/im.height),iw=im.width*k,ih=im.height*k;x.drawImage(im,cx+(cw-iw)/2,cy+(bh-ih)/2,iw,ih);
+    x.fillStyle='rgba(20,22,26,.82)';x.fillRect(cx+10,cy+10,64,34);x.fillStyle='#fff';x.font=`700 20px "Noto Sans KR",sans-serif`;x.fillText('#'+(i+1),cx+20,cy+34);
+    if(crossedOf(c)){x.fillStyle='#f59e0b';x.fillRect(cx+cw-104,cy+10,94,34);x.fillStyle='#1a1200';x.fillText('⚠ 180°',cx+cw-96,cy+34)}
+    let lab=withState(cutState(c),labelText);x.fillStyle='#14161a';x.font=`700 ${tf}px "Noto Sans KR",sans-serif`;
+    if(x.measureText(lab).width>cw){while(x.measureText(lab+'…').width>cw&&lab.length>4)lab=lab.slice(0,-1);lab+='…'}
+    x.fillText(lab,cx,cy+bh+16+tf);
+    x.fillStyle='#4b5260';x.font=mono;pls[i].forEach((l,j)=>x.fillText(l,cx,cy+bh+16+tf*1.5+pf+j*plh));
+  });
+  return cv;
+}
+$('#sbSave').addEventListener('click',async()=>{if(!SB.length)return;const c=await boardImage();download(await toBlob(c),`storyboard-${stamp()}.png`);toast(t('sbSaved'))});
+
 /* ================= render loop ================= */
 let cw=0,ch=0,first=true,fc=0;
 function frame(now){
@@ -926,7 +1383,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{dirt
 
 buildCast();applyPreset();applyLang();
 requestAnimationFrame(frame);
-window.__cas={S,sync,applyPreset,promptText,compose};
+window.__cas={S,sync,applyPreset,promptText,compose,applyCut,setShot,loadRecipe,crossedOf,labelText,get SB(){return SB}};
 </script>
 <script>
 setTimeout(function(){var l=document.getElementById('loading');if(l&&!window.__cas){l.textContent=(document.documentElement.lang==='en'?'Could not load the 3D engine. Check your network and reload.':'3D 엔진을 불러오지 못했어요. 네트워크를 확인하고 새로고침 해주세요.')}},12000);
